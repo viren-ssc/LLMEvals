@@ -1,0 +1,14 @@
+{"metric": "correctness", "question_primary": "M1", "n": 59, "mean": 0.9610169491525424, "evidence_flags": 0}
+{"metric": "correctness", "question_primary": "M2", "n": 161, "mean": 0.9198757763975155, "evidence_flags": 4}
+{"metric": "correctness", "question_primary": "M3", "n": 233, "mean": 0.9030042918454936, "evidence_flags": 3}
+{"metric": "correctness", "question_primary": "M4", "n": 61, "mean": 0.9000000000000001, "evidence_flags": 1}
+{"metric": "correctness", "question_primary": "M5", "n": 72, "mean": 0.9083333333333334, "evidence_flags": 4}
+{"metric": "correctness", "question_primary": "M6", "n": 95, "mean": 0.9136842105263159, "evidence_flags": 2}
+{"metric": "correctness", "question_primary": "M7", "n": 75, "mean": 0.9426666666666667, "evidence_flags": 1}
+{"metric": "completeness", "question_primary": "M1", "n": 59, "mean": 0.9305084745762712, "evidence_flags": 0}
+{"metric": "completeness", "question_primary": "M2", "n": 161, "mean": 0.8559006211180125, "evidence_flags": 1}
+{"metric": "completeness", "question_primary": "M3", "n": 233, "mean": 0.8313304721030044, "evidence_flags": 11}
+{"metric": "completeness", "question_primary": "M4", "n": 61, "mean": 0.8770491803278687, "evidence_flags": 3}
+{"metric": "completeness", "question_primary": "M5", "n": 72, "mean": 0.8555555555555556, "evidence_flags": 2}
+{"metric": "completeness", "question_primary": "M6", "n": 95, "mean": 0.8263157894736842, "evidence_flags": 3}
+{"metric": "completeness", "question_primary": "M7", "n": 75, "mean": 0.9026666666666667, "evidence_flags": 2}

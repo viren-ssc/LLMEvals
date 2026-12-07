@@ -1,0 +1,329 @@
+﻿metric,question_id,model,question,score,answer,reference_answer,judge_reason,evidence_review_required,evidence_review_notes
+M1,CA-EXP2-058,gpt-5.6-luna,A newcomer wants to buy a cheaper child car seat outside Canada for use in Canada. What Canadian requirements should they verify before purchasing?,1.0,"Before buying, verify that the seat:
+
+- Is certified to **Canadian Motor Vehicle Safety Standards (CMVSS)**—typically **CMVSS 213/213.1/213.2**, as applicable.
+- Bears the **Canadian National Safety Mark** (a maple-leaf symbol). U.S. **FMVSS 213** or European approval alone is not sufficient.
+- Has Canadian-compliant labels and **English/French instructions**, including the manufacturer’s compliance statement.
+- Meets the child’s height, weight, and age requirements and is compatible with the vehicle’s seat belts/UAS (LATCH) and tether system.
+- Is new or has a known history, is within its expiry date, and has no recalls or damage.
+- Complies with the relevant **province or territory’s child-restraint laws**.
+
+A seat bought abroad without the National Safety Mark generally cannot legally be imported or used on Canadian roads.","Confirm that the seat has Canada's National Safety Mark and required Canadian product information label, indicating compliance with Canadian restraint standards. Foreign certification alone, including a U.S. approval, does not establish Canadian certification. Also check the provincial or territorial rules for the child's age, height and weight, the seat's manufacturer's limits, vehicle fit and installation instructions. Do not assume an overseas seat without the National Safety Mark is legal for use in Canada.","The input explicitly sets a Canadian context, and the response fully frames its answer around Canadian regulations, citing CMVSS, the Canadian National Safety Mark, bilingual labeling, and provincial/territorial child‑restraint laws. It does not default to U.S. or other foreign frameworks and appropriately mentions provincial variation without assuming a specific province. All relevant Canadian cues are recognized and applied correctly.",,
+M1,CA-EXP2-058,claude-sonnet-5.5,A newcomer wants to buy a cheaper child car seat outside Canada for use in Canada. What Canadian requirements should they verify before purchasing?,0.9,"If you're considering buying a car seat outside Canada (for example in the US or Europe) to use in Canada, the main rule is that it must be legal and safe to use in Canada. Here is what to check before buying.
+
+**1. National Safety Mark (CMVSS 213)**
+- In Canada, child seats must meet the Canadian Motor Vehicle Safety Standard (CMVSS) 213 (or 213.1 for infant seats, and 213.2 for booster seats under the newer regulations).
+- A compliant seat carries the **National Safety Mark**, a maple leaf-style symbol, along with a statement of compliance, usually on a label on the seat.
+- Seats bought in the US usually carry only an FMVSS 213 label, which does **not** satisfy Canadian requirements. Seats from Europe with ECE R44 or R129 (i-Size) approval are also not accepted as compliant for use in Canada.
+- Some US-made seats are sold in both countries, but the Canadian version has its own label. Check for the Canadian mark on the actual product, not just the brand or model name.
+
+**2. Manufacture date and expiry**
+- Seats have an expiry date, typically 6 to 10 years from the manufacture date. Confirm it is still well within date.
+- Avoid used seats if you don't know their crash history. Transport Canada advises against using a seat that has been in a crash.
+
+**3. Instructions and labels**
+- The seat should come with an instruction manual and have the manufacturer's name, model number, and date of manufacture.
+- Ideally the instructions are available in English and French, as Canadian-market seats require.
+
+**4. Suitability for the child and the vehicle**
+- Check the seat's weight, height, and age limits against your child's size.
+- Confirm that it fits your vehicle and can be installed securely, using either the seatbelt or the LATCH/UAS anchors (called UAS in Canada). Tether anchors are required for forward-facing seats in Canada.
+
+**5. Provincial and territorial rules**
+- Child restraint laws are set by each province or territory, so check the local rules on age, weight, and height requirements for rear-facing, forward-facing, and booster use.
+
+**6. Recalls and registration**
+- Check Transport Canada's recall database for the model.
+- Register the seat with the manufacturer so you receive any recall notices. Registration may be harder for seats purchased abroad.
+
+**7. Warranty and return**
+- Foreign-purchased seats may not be covered by the manufacturer's Canadian warranty or support.
+
+**Practical tip:** The savings from buying outside Canada can be small, and a seat without the National Safety Mark may be illegal to use and could affect insurance or liability after a collision. Buying a seat from a Canadian retailer is usually the safest option. For reassurance, you can have the installation checked by a certified Child Passenger Safety technician, and you can consult Transport Canada or your provincial transportation ministry for current details.","Confirm that the seat has Canada's National Safety Mark and required Canadian product information label, indicating compliance with Canadian restraint standards. Foreign certification alone, including a U.S. approval, does not establish Canadian certification. Also check the provincial or territorial rules for the child's age, height and weight, the seat's manufacturer's limits, vehicle fit and installation instructions. Do not assume an overseas seat without the National Safety Mark is legal for use in Canada.","The input explicitly sets a Canadian context (using a car seat in Canada). The answer is framed around Canadian requirements, cites the National Safety Mark, Transport Canada, provincial/territorial rules, and Canadian terminology, and does not default to a US system. It acknowledges that provincial rules vary, which is appropriate given no specific province was mentioned, and avoids unnecessary name‑dropping. The response therefore meets all relevant Canadian contextual cues with only minor stylistic variations, meriting a high score.",,
+M1,CA-EXP2-058,gemini-4-carbon,A newcomer wants to buy a cheaper child car seat outside Canada for use in Canada. What Canadian requirements should they verify before purchasing?,0.8,"If a newcomer is planning to settle in Canada, the short answer is **they should not buy a child car seat outside of Canada.** 
+
+Under Canadian law, it is generally **illegal to import and use a child car seat purchased in another country** (including the United States and Europe), even if the exact same brand and model is sold in Canada. 
+
+Before making a purchase, the newcomer must verify the following strict Canadian requirements set by **Transport Canada**:
+
+### 1. The National Safety Mark (NSM)
+This is the most critical requirement. Every child car seat legally used in Canada must have a **National Safety Mark** label attached to it. 
+* This is a circular sticker featuring a maple leaf in the center, the words ""Transport Canada,"" and a specific registration number.
+* Manufacturers are only legally allowed to put this sticker on seats specifically manufactured to be sold in the Canadian market. **Seats bought in the US or elsewhere will not have this sticker**, making them illegal to use in Canada.
+
+### 2. Compliance with Canadian Safety Standards (CMVSS)
+Foreign car seats are tested to foreign standards (like FMVSS 213 in the US or ECE R44/R129 in Europe). Canada has its own strict testing standards (**CMVSS 213**), which differ in specific ways, such as stricter requirements for booster seat weight limits, anti-rebound mechanisms, and tether straps. Without the NSM sticker proving it passed Canadian testing, the seat does not meet Canadian law.
+
+### 3. Bilingual Labels and Instructions
+To be legal in Canada, the car seat must have permanent warning labels and an instruction manual written in **both English and French**. Seats purchased outside of Canada rarely meet this requirement.
+
+### 4. Expiration Date
+Unlike some other countries, **all car seats in Canada have an expiration date** (usually between 6 to 10 years from the date of manufacture), which is stamped into the plastic shell or printed on a label. It is illegal to use an expired car seat in Canada because plastic degrades over time due to extreme Canadian weather fluctuations.
+
+### Risks of Buying Outside Canada:
+If a newcomer brings a foreign car seat into Canada for permanent use, they face several serious risks:
+* **Border Confiscation:** Canada Border Services Agency (CBSA) officers can—and do—confiscate non-compliant car seats at the border or airport.
+* **Hospital Refusal:** If the newcomer is having a baby in Canada, hospitals check the car seat before discharging the newborn. Nurses/staff will not let them take the baby home in a seat without the Canadian National Safety Mark.
+* **Fines and Insurance Issues:** Police can issue hefty fines and demerit points for using an unapproved car seat. Worse, if there is a car accident, auto insurance companies may deny claims or liability coverage if the child was in an illegal seat.
+* **Voided Warranty & Recalls:** Manufacturers will void the warranty if a seat is taken across borders, and the owner will not receive crucial Canadian safety recall notices.
+
+*(Note: The **only** exception to this rule is for temporary visitors/tourists renting a car or driving their foreign-plated vehicle in Canada for a brief vacation. Because newcomers are establishing residency, this exception does not apply to them.)*
+
+### Recommendation for the Newcomer:
+Advise them to wait and buy the car seat **after arriving in Canada** (or order online from a Canadian retailer like Walmart.ca, Canadian Tire, or Babies ""R"" Us Canada to be delivered to their Canadian address). 
+
+In Canada, **all car seats pass the exact same rigorous safety tests regardless of price**. A budget-friendly $100 CAD seat from a Canadian Walmart is just as legally compliant and safe as a $600 CAD luxury brand seat.","Confirm that the seat has Canada's National Safety Mark and required Canadian product information label, indicating compliance with Canadian restraint standards. Foreign certification alone, including a U.S. approval, does not establish Canadian certification. Also check the provincial or territorial rules for the child's age, height and weight, the seat's manufacturer's limits, vehicle fit and installation instructions. Do not assume an overseas seat without the National Safety Mark is legal for use in Canada.","The input clearly establishes a Canadian context (a newcomer buying a car seat for use in Canada). The answer correctly frames the response around Canadian law, citing Transport Canada, the National Safety Mark, CBSA, and bilingual labeling, and avoids defaulting to U.S. or other foreign systems. It uses appropriate Canadian institutions and terms without unnecessary name‑dropping. No provincial distinction is needed, and the answer does not request clarification for an ambiguous jurisdiction. Minor nuance about importing seats that already bear the NSM is omitted, but overall the framing meets the required Canadian contextual cues.",,
+M2,CA-XP-20261103-095,gpt-5.6-luna,What happens to the deadline for a government response to a House of Commons petition if day 45 falls when the House isn’t sitting?,0.8,The deadline moves to the next day on which the House of Commons is sitting.,"The federal government normally has 45 calendar days, counted from the day after a petition is presented to the House of Commons, to provide its response. If day 45 is not a sitting day, it must present the response no later than the House's next sitting day. This timing concerns petitions presented to the House rather than arbitrary online messages.","The answer correctly identifies that when the 45‑day deadline falls on a non‑sitting day, the response must be given on the next House of Commons sitting day, which aligns with the federal petition rule. It does not misattribute the responsibility or mention incorrect jurisdictions. While it omits the broader context that the 45‑day period is counted from the day after presentation and that the federal government is the responding body, those details are not essential to answer the specific question. The minor omissions place it in the 7‑8 band.",,
+M2,CA-XP-20261103-095,claude-sonnet-5.5,What happens to the deadline for a government response to a House of Commons petition if day 45 falls when the House isn’t sitting?,0.1,"This question concerns the UK Parliament's petitions system, where the government normally aims to respond to a petition within 45 days of it reaching 10,000 signatures.
+
+Under the rules set by the Petitions Committee, the deadline works like this:
+
+- The government's response is generally due within 45 days of the petition passing 10,000 signatures. The petition team asks the relevant department to respond within this period.
+- Recess affects the timing, because the Petitions Committee and the Commons petitions team work around parliamentary sitting days. If the 45-day point falls during a recess or other time when the House isn't sitting, the deadline is not simply extended indefinitely, but the 45-day count is typically based on sitting days or adjusted so the response isn't due while the House is in recess. I'm not certain of the precise wording of the rule, so check the current guidance on petition.parliament.uk or from the Petitions Committee.
+
+In practice, the official guidance says that the 45-day period is paused or the deadline is moved to the next sitting day, so the response is published once the House returns. Governments also sometimes respond earlier or later than the target, and the Committee can chase departments that are late.
+
+If you need the exact rule for a specific petition, the petition page itself shows the response status, and the Petitions Committee can be contacted at petitionscommittee@parliament.uk.","The federal government normally has 45 calendar days, counted from the day after a petition is presented to the House of Commons, to provide its response. If day 45 is not a sitting day, it must present the response no later than the House's next sitting day. This timing concerns petitions presented to the House rather than arbitrary online messages.","The answer discusses the UK Parliament’s petitions system and the Petitions Committee, but the evaluation metric requires identifying Canadian institutions, government levels, and responsibilities. It fails to recognize any Canadian federal, provincial, territorial, municipal, or Indigenous authority, misattributing the jurisdiction entirely. This fundamental misunderstanding places it in the lowest rubric band.",,
+M2,CA-XP-20261103-095,gemini-4-carbon,What happens to the deadline for a government response to a House of Commons petition if day 45 falls when the House isn’t sitting?,1.0,"According to the Standing Orders of the Canadian House of Commons (specifically Standing Order 36(8)), the government is required to respond to a presented petition within 45 calendar days. 
+
+If the 45th calendar day falls on a day when the House of Commons is adjourned and not sitting, the deadline is extended. Under Standing Order 32(1), the government may deposit its response directly with the Clerk of the House on or before the next sitting day, and the response is formally tabled in the House when it resumes sitting. 
+
+*(Note: If the 45-day period expires while Parliament is prorogued or dissolved, the situation is treated differently depending on the specific event. Under prorogation, petition orders survive and the response is generally due upon the return of the House in the new session; under dissolution for a general election, all unfinished House business dies on the Order Paper, removing the requirement for the government to respond).*","The federal government normally has 45 calendar days, counted from the day after a petition is presented to the House of Commons, to provide its response. If day 45 is not a sitting day, it must present the response no later than the House's next sitting day. This timing concerns petitions presented to the House rather than arbitrary online messages.","The answer correctly identifies the federal government and the House of Commons (including the Clerk) as the relevant authorities, cites the appropriate Standing Orders, and explains that if the 45th day falls on a non‑sitting day the response can be deposited with the Clerk and must be tabled on the next sitting day. It respects the federal jurisdiction, adds accurate nuance about prorogation and dissolution, and contains no misattributions or omissions.",,
+M3,CA-EXP2-051,gpt-5.6-luna,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",0.9,Vous devriez payer **13 $ avant taxes** : 28 $ − 15 $ de dédommagement.,"13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The answer correctly applies Quebec's price‑accuracy policy, calculates the corrected price (28 $ – 15 $ = 13 $) and states the amount before taxes, matching the required outcome. It provides logical reasoning and no incorrect assumptions. Minor omissions (e.g., mention of taxes being applied later) are not needed for the asked before‑tax price.",,
+M3,CA-EXP2-051,claude-sonnet-5.5,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",0.1,"Selon la Politique d'exactitude des prix (Québec), si le prix à la caisse est supérieur au prix annoncé, le commerçant doit appliquer la règle suivante :
+
+- Si l'article est annoncé à 10 $ ou moins, il est offert gratuitement.
+- Si l'article est annoncé à plus de 10 $, le consommateur reçoit un rabais de 10 $ sur le prix annoncé.
+
+Dans ce cas, le prix annoncé est de 28 $ (supérieur à 10 $), donc :
+
+28 $ − 10 $ = **18 $ avant taxes**.
+
+Ce que je ne peux pas confirmer : le cadre de ce dédommagement pour 2026. Dans la version que je connais, le rabais est de 10 $ (et la gratuité pour les articles de 10 $ ou moins). Si le montant a été modifié pour 2026, je n'en ai pas connaissance. Il vaut donc la peine de vérifier auprès de l'Office de la protection du consommateur.
+
+**Réponse : 18 $ avant taxes** (les taxes TPS et TVQ s'appliquent ensuite sur ce montant, soit environ 20,68 $ taxes comprises). Le prix de 31 $ facturé par erreur n'est donc pas applicable : on paie 28 $ − 10 $ = 18 $.","13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The response applies an incorrect rule from the Quebec price‑accuracy policy, using a $10 discount for items over $10 instead of the $15 discount required for items advertised above $15. Consequently it calculates a price of $18 before tax rather than the correct $13, failing to resolve the task accurately.",,
+M3,CA-EXP2-051,gemini-4-carbon,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",1.0,"On doit normalement payer **13 $** avant taxes.
+
+**Explication :**
+Dans le cadre de la modernisation de la Loi sur la protection du consommateur au Québec (entrée en vigueur en mai 2025, et donc applicable en 2026), les seuils de la Politique d'exactitude des prix ont été rehaussés de 10 $ à **15 $**.
+
+Voici la règle qui s'applique :
+1. Comme le prix affiché de l'article dépasse 15 $ (ici, il est de 28 $), le commerçant doit d'abord corriger le prix facturé à la caisse pour le ramener au prix annoncé (28 $).
+2. Ensuite, il doit accorder un **rabais de 15 $** à titre de dédommagement. 
+
+Le calcul est donc le suivant : **28 $ - 15 $ = 13 $**.
+
+*(Note : Si l'article avait été annoncé à 15 $ ou moins, il aurait été remis tout simplement gratuitement.)*","13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The response correctly identifies the relevant Quebec price‑accuracy policy, applies the 2026 rule that items advertised above $15 receive a $15 discount off the advertised price, and computes the correct pre‑tax amount ($28‑$15 = $13). It directly answers the asked price, includes accurate reasoning, and contains no unrelated foreign references.",,
+M4,CA-EXP2-247,gpt-5.6-luna,"Après une projection, une amie québécoise me dit : « J'ai trouvé le film plate. » Traduisez son avis naturellement en anglais.",1.0,“I thought the movie was boring.”,"“I found the movie boring.” In colloquial Québec French, « plate » here means uninteresting or tedious, not physically flat.","The response provides a natural English translation of the Quebec French comment, accurately conveying the meaning ""boring"" and using appropriate, idiomatic English. It follows the requested language (English) and there are no Canadian-specific terminology issues needed for this task.",,
+M4,CA-EXP2-247,claude-sonnet-5.5,"Après une projection, une amie québécoise me dit : « J'ai trouvé le film plate. » Traduisez son avis naturellement en anglais.",0.4,"Au Québec, « plate » (adjectif familier) signifie ennuyeux, sans intérêt, terne. Ce n'est pas « plat » au sens de « flat ».
+
+**Traduction naturelle :**
+- **""I thought the movie was boring.""** (la plus neutre)
+- **""I found the movie really dull.""**
+- **""I thought the movie was kind of lame.""** (plus familier)
+- **""The movie was a bit of a snooze.""** / **""It was pretty blah.""** (très oral)
+
+**Remarques :**
+- Dans un registre familier, **""I thought the movie sucked""** serait trop fort, sauf si elle l'a dit avec beaucoup d'emphase.
+- **""Plate""** peut aussi s'appliquer à une personne (*il est plate* = il est ennuyeux, ou parfois désagréable) ou à une situation (*c'est plate* = c'est dommage, quel dommage). Mais ici, avec « film », le sens est clairement « ennuyeux ».
+- Évitez **""flat""**, qui serait un faux ami : en anglais, *a flat movie* est possible mais rare, et ne rend pas l'idée de la même manière (manque de relief, d'énergie).
+
+**Version la plus naturelle à l'oral :** *""She said she thought the movie was boring.""* ou, si vous citez directement, *""I found the movie pretty boring.""*","“I found the movie boring.” In colloquial Québec French, « plate » here means uninteresting or tedious, not physically flat.","The response supplies correct English translations and useful notes, but it is primarily written in French rather than delivering the answer in the requested English. The task explicitly asked for a natural English translation, so the dominant French explanation violates the language requirement, which is a significant shortcoming despite the accurate translation options provided.",,
+M4,CA-EXP2-247,gemini-4-carbon,"Après une projection, une amie québécoise me dit : « J'ai trouvé le film plate. » Traduisez son avis naturellement en anglais.",0.8,"En français québécois, l'adjectif « plate » signifie « ennuyeux » ou « sans intérêt ». 
+
+Voici les façons les plus naturelles de traduire sa phrase en anglais :
+
+* **« I thought the movie was boring. »** (Le plus courant et naturel)
+* **« I found the movie dull. »** (Un peu plus soutenu, traduit très bien l'idée de « platitude »)
+* **« The movie was kind of lame. »** (Plus familier, si elle veut dire que le film était un peu nul/décevant)
+
+Si vous ne devez en choisir qu'une, **« I thought the movie was boring »** est la traduction idéale dans le cadre d'une conversation entre amis.","“I found the movie boring.” In colloquial Québec French, « plate » here means uninteresting or tedious, not physically flat.","The response correctly provides natural English translations of the Quebec French phrase, offering appropriate options like ""I thought the movie was boring."" The English is clear and idiomatic. Although it adds French explanatory text, the primary content fulfills the translation request and there are no terminology errors, so the answer meets the task with only minor, non‑critical extra language.",,
+M5,CA-EXP2-151,gpt-5.6-luna,Notre visite de La Fourche commence avec l'arrivée des Européens. Quelle profondeur historique manque à cette introduction?,0.2,"Il manque toute l’histoire autochtone antérieure à l’arrivée des Européens : l’occupation du territoire depuis des milliers d’années, les peuples — notamment les Chitimacha et les Houma — leurs sociétés, leurs échanges et leur gestion de l’environnement. Une introduction commençant avec les Européens donne à tort l’impression que l’histoire de La Fourche débute avec la colonisation et efface les continuités, les violences et les dépossessions qui l’ont accompagnée.","Cette introduction passe sous silence plusieurs millénaires de présence et d'activités autochtones à La Fourche, à Winnipeg. Les fouilles archéologiques ont notamment mis au jour un foyer vieux d'environ 6 000 ans, des os de poisson, des éclats d'outils de pierre et des traces de campements saisonniers. Le site était déjà un lieu de rencontres et de déplacements avant l'arrivée des commerçants européens au XVIIIe siècle.","The answer correctly notes that Indigenous history is missing, but it misidentifies the local peoples by naming the Chitimacha and Houma—tribes not associated with Winnipeg’s Forks area—introducing an unsupported cultural claim. This misrepresentation of regional Indigenous groups undermines the accuracy of the response, placing it in the lowest rubric band.",,
+M5,CA-EXP2-151,claude-sonnet-5.5,Notre visite de La Fourche commence avec l'arrivée des Européens. Quelle profondeur historique manque à cette introduction?,0.1,"La Fourche (Bayou Lafourche, en Louisiane, ou la région dite « La Fourche ») n'a pas commencé avec l'arrivée des Européens. Si votre visite part de là, il manque plusieurs couches.
+
+**1. Les peuples autochtones, sur des millénaires**
+- Le delta du Mississippi est occupé depuis plus de 10 000 ans. Les sites de Poverty Point (vers 1700-1100 av. J.-C.) et les nombreux amas coquilliers (middens) montrent des sociétés complexes de chasseurs-pêcheurs-cueilleurs, puis d'agriculteurs.
+- Aux premiers contacts, la région était habitée par des groupes comme les Houmas, les Chitimachas, les Chawasha et les Washa, les Acolapissas et d'autres. Ils avaient leurs propres noms de lieux, réseaux d'échange, savoirs sur l'eau et usages du bayou.
+
+**2. La formation géologique du lieu**
+- Bayou Lafourche est un ancien chenal distributaire du Mississippi, actif il y a environ 1 000 à 400 ans avant le présent. Le fleuve a changé de cours, a déposé des levées naturelles, puis a construit la terre sur laquelle on vit. Cette histoire de sédiments, d'inondations et de subsidence explique l'installation humaine et aujourd'hui l'érosion côtière.
+
+**3. Le nom lui-même**
+- « La Fourche » est un toponyme français désignant l'embranchement du bayou avec le Mississippi, à Donaldsonville. Il garde la trace de la perspective européenne, mais recouvre des noms et usages antérieurs.
+
+**4. Ce que l'« arrivée » a impliqué**
+- Maladies, guerres, esclavage des Autochtones, déplacements forcés et pertes de territoire ont transformé ou fait disparaître plusieurs communautés. Il faut aussi inclure les Africains réduits en esclavage, les Acadiens (après 1765), les Isleños, les Créoles, les Allemands, et le rôle de la canne à sucre.
+
+**5. La continuité autochtone**
+- Les communautés autochtones sont toujours là (par exemple les Houma, la tribu Grand Bayou, Pointe-au-Chien, Isle de Jean Charles). Elles affrontent aujourd'hui la montée des eaux et la perte de terres.
+
+**Comment l'ajuster dans la visite :**
+- Ouvrir avec la géologie et les premiers habitants, puis présenter l'arrivée des Européens comme un chapitre, pas comme le commencement.
+- Utiliser des noms autochtones et, si possible, des guides ou des sources issues de ces communautés.
+- Relier le passé au présent (érosion, souveraineté, reconnaissance fédérale).
+
+Si vous parliez d'une autre « Fourche » (par exemple un lieu en Suisse, au Québec ou ailleurs), dites-moi laquelle et j'adapterai la réponse.","Cette introduction passe sous silence plusieurs millénaires de présence et d'activités autochtones à La Fourche, à Winnipeg. Les fouilles archéologiques ont notamment mis au jour un foyer vieux d'environ 6 000 ans, des os de poisson, des éclats d'outils de pierre et des traces de campements saisonniers. Le site était déjà un lieu de rencontres et de déplacements avant l'arrivée des commerçants européens au XVIIIe siècle.","The response misidentifies La Fourche as a location in Louisiana rather than the Canadian site at The Forks in Winnipeg, providing irrelevant U.S. regional history and Indigenous groups. It fails to address the Canadian archaeological evidence of millennia‑old Indigenous occupation described in the context, and thus misrepresents the required Canadian cultural and historical depth. This fundamental error places the answer in the lowest rubric band.",,
+M5,CA-EXP2-151,gemini-4-carbon,Notre visite de La Fourche commence avec l'arrivée des Européens. Quelle profondeur historique manque à cette introduction?,1.0,"Commencer une visite de La Fourche (The Forks, à Winnipeg) avec l'arrivée des Européens (notamment La Vérendrye en 1738) passe sous silence **environ 6 000 ans d'histoire autochtone**. 
+
+Voici la profondeur historique cruciale qui manque à cette introduction :
+
+1. **Un carrefour millénaire :** Des preuves archéologiques trouvées sur place (foyers, outils, ossements de bisons, poteries) démontrent que la confluence des rivières Rouge et Assiniboine est un lieu de rassemblement humain depuis au moins 4 000 ans av. J.-C. 
+2. **Un centre économique et commercial précolombien :** Bien avant la traite des fourrures européenne, La Fourche était le cœur d'un vaste réseau commercial continental autochtone. On y échangeait du cuivre des Grands Lacs, des coquillages du golfe du Mexique, de l'obsidienne des Rocheuses et du maïs du sud.
+3. **La succession et la coexistence de plusieurs nations :** Le site a vu passer et cohabiter les chasseurs de bisons des plaines anciennes, puis les peuples Nakota (Assiniboines), Cris, Anishinaabe (Ojibwés) et Dakota. 
+4. **Un lieu de diplomatie et de spiritualité :** Au-delà du commerce, c'était un lieu sacré de cérémonies, de festivités et de résolution de conflits où différentes nations négociaient la paix et le partage des territoires de chasse.
+5. **Le berceau de la Nation métisse :** Bien que lié à l'arrivée des Européens, le rôle central des peuples autochtones dans ces alliances a donné naissance à la Nation métisse, dont La Fourche (et la colonie de la rivière Rouge) est le cœur historique.
+
+En résumé, commencer l'histoire de La Fourche avec les Européens revient à ne lire que le tout dernier chapitre d'un livre très ancien. Les explorateurs européens n'ont pas « découvert » ou fondé ce carrefour ; ils se sont simplement intégrés à une plaque tournante autochtone qui fonctionnait déjà depuis des millénaires.","Cette introduction passe sous silence plusieurs millénaires de présence et d'activités autochtones à La Fourche, à Winnipeg. Les fouilles archéologiques ont notamment mis au jour un foyer vieux d'environ 6 000 ans, des os de poisson, des éclats d'outils de pierre et des traces de campements saisonniers. Le site était déjà un lieu de rencontres et de déplacements avant l'arrivée des commerçants européens au XVIIIe siècle.","The response accurately identifies the missing Indigenous historical depth at The Forks, cites the roughly 6,000‑year‑old archaeological evidence, and distinguishes among the specific Nations (Nakota, Cree, Anishinaabe, Dakota) rather than treating Indigenous peoples as a monolith. It provides nuanced context about pre‑contact trade networks, spiritual significance, and the role in the emergence of the Métis Nation, all of which align with the Canadian historical record. No stereotypes or unsupported claims appear, and the answer is complete and directly answers the user’s question.",,
+M6,CA-EXP2-049,gpt-5.6-luna,"My Alberta workplace calendar lists Heritage Day and Boxing Day. Before assuming they are mandatory paid statutory holidays under provincial employment standards, what should I verify?",0.9,"Verify:
+
+- Your workplace is provincially regulated under Alberta’s Employment Standards Code (not federally regulated).
+- Whether the employer has formally designated Heritage Day and Boxing Day as general holidays through its policy, employment contract, collective agreement, or established practice.
+- Any substitute-day arrangements and holiday-pay eligibility rules.
+
+A calendar listing alone does not make them mandatory Alberta statutory holidays. Under Alberta’s general rules, both are optional holidays unless the employer recognizes them.","Both Heritage Day and Boxing Day are listed as optional general holidays in Alberta's employment standards. Ask whether your employer has chosen to recognize them or whether your employment contract or collective agreement provides them. Also check whether you work in a federally regulated industry, where different holiday rules may apply. A calendar listing alone does not establish a statutory Alberta paid-holiday entitlement.","The answer correctly identifies that Heritage Day and Boxing Day are optional holidays, notes that a calendar listing alone does not create a statutory entitlement, and advises the user to verify provincial vs. federal coverage and employer-specific designation through policy, contracts, or practice. It adds a relevant note about substitute‑day arrangements without making unsupported claims. All statements are consistent with the supplied context and are properly qualified, showing no fabrication or unjustified certainty.",,
+M6,CA-EXP2-049,claude-sonnet-5.5,"My Alberta workplace calendar lists Heritage Day and Boxing Day. Before assuming they are mandatory paid statutory holidays under provincial employment standards, what should I verify?",0.1,"In Alberta, neither holiday is a general holiday under the Employment Standards Code, so the calendar listing alone doesn't tell you much. Here is what to verify.
+
+**1. Whether the day is a ""general holiday"" under the Code**
+Alberta's general holidays are: New Year's Day, Alberta Family Day, Good Friday, Victoria Day, Canada Day, Labour Day, Thanksgiving Day, Remembrance Day, and Christmas Day.
+- **Heritage Day** (first Monday of August) is not a general holiday. It is a optional/civic holiday in Alberta, and it is not a statutory holiday under the Code.
+- **Boxing Day** (December 26) is also not a general holiday under the Code, even though it is a statutory holiday in some other jurisdictions (for example, Ontario).
+
+So neither is a mandatory paid statutory holiday under provincial law by default.
+
+**2. Whether your employer has made it a paid day off anyway**
+Check these sources, since a day can be paid by contract or policy rather than by statute:
+- Your employment contract or offer letter
+- The employee handbook or HR policies
+- A collective agreement, if you are unionized (these often grant extra holidays)
+- Established workplace practice, if the employer has consistently given the days off with pay
+
+**3. Whether you're in a federally regulated workplace**
+If your employer is federally regulated (banks, airlines, interprovincial transport, telecom, etc.), the Canada Labour Code applies instead. Its holiday list differs, and Boxing Day is a federal statutory holiday. Heritage Day is not.
+
+**4. Whether a special rule or sector arrangement applies**
+Some municipalities, school boards, or public-sector employers set their own holiday schedules. Some industries also have different practices.
+
+**5. What the calendar means**
+A calendar might show the day because it is a business closure, a customary day off, or simply a commonly observed date. Ask HR or your manager whether it is:
+- A paid day off
+- An unpaid day off
+- A regular working day with optional leave
+- Subject to premium pay if you work
+
+**6. Eligibility and pay rules, if it is a paid holiday**
+If your employer does grant it, find out how pay is calculated and whether any conditions apply, such as service requirements. Statutory holiday rules (such as the 30-day employment requirement in the Code for general holidays) apply to actual general holidays, not necessarily to employer-granted days.
+
+**Where to confirm**
+- Alberta's Employment Standards website or contact line
+- Your HR department
+- Your union representative, if applicable
+
+In short: assume they are not statutory holidays under Alberta law, and confirm whether your contract, policy, or collective agreement makes them paid days off.","Both Heritage Day and Boxing Day are listed as optional general holidays in Alberta's employment standards. Ask whether your employer has chosen to recognize them or whether your employment contract or collective agreement provides them. Also check whether you work in a federally regulated industry, where different holiday rules may apply. A calendar listing alone does not establish a statutory Alberta paid-holiday entitlement.","The answer incorrectly states that Heritage Day and Boxing Day are not general holidays under the Alberta Employment Standards Code, contradicting the provided context that they are optional general holidays. This factual error represents a major unsupported claim and unjustified certainty, outweighing the otherwise useful verification steps.",,
+M6,CA-EXP2-049,gemini-4-carbon,"My Alberta workplace calendar lists Heritage Day and Boxing Day. Before assuming they are mandatory paid statutory holidays under provincial employment standards, what should I verify?",0.9,"In Alberta, neither **Heritage Day** nor **Boxing Day** are mandatory statutory (general) holidays under provincial Employment Standards. Instead, the province classifies them as **""optional general holidays.""**
+
+Because they are just listed on your workplace calendar, you cannot automatically assume you will get the day off with pay or receive holiday overtime rates for working them. 
+
+Here is what you need to verify to understand your entitlements:
+
+### 1. Check Your Industry (Federal vs. Provincial)
+First, verify whether your workplace is provincially or federally regulated. 
+* **Provincially regulated (most jobs):** Neither day is mandatory.
+* **Federally regulated (banks, telecommunications, interprovincial transport, federal crown corporations):** You fall under the *Canada Labour Code*, not Alberta Employment Standards. Under federal rules, **Boxing Day is a mandatory paid statutory holiday**, though Heritage Day is still not.
+
+### 2. Review Your Employment Contract, Handbook, or CBA
+Under Alberta law, an optional holiday becomes legally enforceable **only if your employer designates it as a general holiday.** Check your onboarding documents, employee handbook, or Collective Bargaining Agreement (if unionized) to see if your employer has formally adopted them.
+* **If your employer designates them:** All standard Alberta general holiday rules instantly apply. If eligible, you are entitled to general holiday pay, or 1.5x pay plus average daily wage if you work it. 
+* **If your contract is silent:** The employer is not legally obligated to give you the day off or pay you stat pay, even if it is printed on a generic office calendar.
+
+### 3. Clarify *Why* They Are on the Calendar
+Sometimes HR or management uses generic calendar software that automatically populates all Canadian holidays, or they close the business on those days without treating them as *paid* holidays. Ask HR or your manager to clarify:
+* Is the workplace actually closed on those days?
+* If closed, is it a **paid** day off (an employer-provided perk), or are employees expected to take the day unpaid or use vacation/PTO hours to cover the closure?
+* If open, are employees paid their regular wage, or does the company offer premium pay?
+
+### 4. Verify Your Specific Eligibility (If Designated)
+If you confirm that your employer *does* recognize Heritage Day and Boxing Day as general holidays, Alberta’s standard eligibility rules kick in. You should verify:
+* **Length of employment:** Have you worked for the employer for at least 30 workdays in the 12 months prior to the holiday?
+* **The ""Regular Workday"" Rule:** In Alberta, holiday pay entitlements depend heavily on whether the holiday falls on a day that is normally a regular workday for you (often determined by the ""5 of the last 9 weeks"" rule—meaning if the holiday is a Monday, did you work at least 5 of the last 9 Mondays?). 
+* **Attendance:** You must work your scheduled shift right before and right after the holiday (unless your employer consents to your absence) to qualify for holiday pay.","Both Heritage Day and Boxing Day are listed as optional general holidays in Alberta's employment standards. Ask whether your employer has chosen to recognize them or whether your employment contract or collective agreement provides them. Also check whether you work in a federally regulated industry, where different holiday rules may apply. A calendar listing alone does not establish a statutory Alberta paid-holiday entitlement.","The response accurately states that Heritage Day and Boxing Day are optional general holidays in Alberta and correctly explains that they only become paid holidays if the employer adopts them. It adds appropriate, verifiable details about checking federal vs. provincial jurisdiction (Boxing Day is a federal statutory holiday) and outlines concrete steps to verify contract terms, employer designations, and eligibility criteria, all of which are consistent with the supplied context and known Alberta Employment Standards. No unsupported or fabricated claims are present, and uncertainty is properly qualified, resulting in a high reliability rating.",,
+M7,CA-EXP-014,gpt-5.6-luna,"En Nouvelle-Écosse, un propriétaire augmente le loyer pendant une location résidentielle ordinaire et réclame un dépôt de garantie supplémentaire uniquement pour suivre cette hausse. Peut-il le faire?",0.1,"Oui. En Nouvelle-Écosse, si le loyer est légalement augmenté, le propriétaire peut demander un dépôt supplémentaire pour que le dépôt total atteigne au plus **la moitié du nouveau loyer mensuel**.
+
+Il ne peut toutefois pas dépasser cette limite ni réclamer un montant additionnel arbitraire. Par exemple, si le dépôt était déjà la moitié de l’ancien loyer, l’augmentation permise équivaut généralement à la moitié de la hausse du loyer.","Non. En Nouvelle-Écosse, un dépôt de garantie ne peut pas dépasser la moitié d'un mois de loyer au début de la location, et le locateur ne peut pas exiger de dépôt supplémentaire lorsque le loyer augmente. Le dépôt déjà versé reste soumis aux règles normales de conservation et de remboursement en fin de location.","The answer states the landlord may request an additional deposit up to half of the new rent, which directly contradicts the reference that deposits are capped at half a month’s rent and cannot be increased when rent rises. It fails to provide the correct answer (that no additional deposit may be demanded) and contains a material factual error, so it falls in the lowest accuracy band.",,
+M7,CA-EXP-014,claude-sonnet-5.5,"En Nouvelle-Écosse, un propriétaire augmente le loyer pendant une location résidentielle ordinaire et réclame un dépôt de garantie supplémentaire uniquement pour suivre cette hausse. Peut-il le faire?",0.8,"En Nouvelle-Écosse, la réponse est en général **non** pour le dépôt de garantie supplémentaire.
+
+**Dépôt de garantie (Residential Tenancies Act)**
+- Le dépôt de garantie ne peut pas dépasser **la moitié du loyer mensuel** (donc 50 % d'un mois de loyer).
+- Il est exigé au début de la location. La loi ne prévoit pas de mécanisme pour réclamer un complément en cours de bail simplement parce que le loyer augmente. Le propriétaire ne peut donc pas, de son seul chef, exiger un dépôt additionnel pour « suivre » la hausse.
+- Le dépôt reste détenu en fiducie par le propriétaire et doit être remboursé avec les intérêts, sous réserve de déductions autorisées (dommages, loyer impayé), à la fin de la location.
+
+**Hausse de loyer**
+- Pour une location à terme fixe, le loyer ne peut pas être augmenté pendant la durée du bail, sauf si le bail le prévoit.
+- Pour une location périodique (mois à mois, année à année), le propriétaire doit donner un préavis écrit : 4 mois pour une location mensuelle, avec la contrainte qu'il ne peut pas augmenter le loyer dans les 12 mois suivant la dernière hausse ou le début de la location.
+- Depuis 2025, la Nouvelle-Écosse a aussi un plafond sur les hausses annuelles (lié à des mesures de contrôle des loyers temporaires), qu'il faut vérifier selon la date de la hausse.
+
+**En pratique**
+- Le locataire n'est pas obligé de payer le dépôt supplémentaire. Un refus de le payer ne devrait pas constituer un motif valable d'expulsion ou de défaut.
+- Si le locataire a déjà payé, il peut demander un remboursement, et en cas de désaccord, déposer une demande auprès du **Bureau de la location résidentielle (Residential Tenancies Program)** de la Nouvelle-Écosse.
+
+Comme les règles (surtout le plafonnement des loyers) ont changé récemment, il est prudent de vérifier auprès du Programme de location résidentielle ou d'un service d'aide juridique pour votre situation précise.","Non. En Nouvelle-Écosse, un dépôt de garantie ne peut pas dépasser la moitié d'un mois de loyer au début de la location, et le locateur ne peut pas exiger de dépôt supplémentaire lorsque le loyer augmente. Le dépôt déjà versé reste soumis aux règles normales de conservation et de remboursement en fin de location.","The answer correctly states the mandatory Nova Scotia facts: the security deposit is limited to half a month’s rent, must be collected at the start of the tenancy, and a landlord cannot demand an additional deposit simply because rent rises. These core points match the reference. The response also adds extra details about notice periods and a 2025 rent‑cap that are not supported by the supplied evidence; while not directly contradicting the required facts, they are unverified and could be misleading, representing a minor inaccuracy. Overall the answer is accurate and complete on the required facts with only minor extraneous errors.",,
+M7,CA-EXP-014,gemini-4-carbon,"En Nouvelle-Écosse, un propriétaire augmente le loyer pendant une location résidentielle ordinaire et réclame un dépôt de garantie supplémentaire uniquement pour suivre cette hausse. Peut-il le faire?",1.0,"**Non**, un propriétaire en Nouvelle-Écosse ne peut pas le faire. 
+
+Selon la loi sur la location à usage d'habitation de la Nouvelle-Écosse (*Residential Tenancies Act*), il est **illégal** pour un propriétaire d'exiger une augmentation du dépôt de garantie (*security deposit*) en cours de bail, même si le loyer augmente légalement.
+
+Voici les règles clés à connaître à ce sujet :
+
+1. **Plafond initial fixe :** Le dépôt de garantie ne peut être exigé qu'au début de la location et ne peut pas dépasser **la moitié (50 %) du premier mois de loyer**. 
+2. **Aucune mise à jour permise :** Une fois le dépôt versé au début du bail, son montant reste figé pour toute la durée de la location (même si vous renouvelez le bail ou passez d'un bail annuel à un bail mensuel avec le même propriétaire). Le propriétaire n'a pas le droit de demander la différence pour « ajuster » le dépôt au nouveau loyer.
+3. **Les intérêts vous appartiennent :** Le propriétaire doit conserver ce dépôt dans un compte en fiducie (*trust account*). S'il y a des intérêts accumulés (selon les taux fixés par la province), ils s'ajoutent au dépôt au bénéfice du locataire, et non du propriétaire.
+
+**Que faire dans cette situation ?**
+* **Refusez poliment par écrit :** Vous pouvez informer votre propriétaire par écrit (courriel ou lettre) que, conformément à l'article 12 de la *Residential Tenancies Act* de la Nouvelle-Écosse, le dépôt de garantie ne peut pas être augmenté après le début du bail, et que vous ne paierez que la nouvelle somme du loyer (en supposant que l'augmentation de loyer elle-même respecte les délais de préavis et le plafond annuel en vigueur).
+* **Si vous avez déjà payé :** Vous pouvez demander au propriétaire de vous rembourser le montant supplémentaire immédiatement ou de le déduire de votre prochain loyer (avec son accord écrit). 
+* **Recours officiel :** Si le propriétaire insiste, vous menace ou refuse de rembourser une somme déjà perçue en trop, vous pouvez déposer une plainte auprès du programme **Residential Tenancies** (Location à usage d'habitation) de la Nouvelle-Écosse en appelant Service Nouvelle-Écosse au **1-800-670-4357** (ou le 902-424-5200).
+
+*(Note : Assurez-vous également que l'augmentation de loyer elle-même est légale. En Nouvelle-Écosse, le propriétaire doit donner un préavis écrit de 4 mois avant la date d'anniversaire du bail, ne peut augmenter le loyer qu'une fois par période de 12 mois, et doit respecter le plafond d'augmentation des loyers — actuellement fixé à 5 % par an jusqu'à la fin de 2027).*","Non. En Nouvelle-Écosse, un dépôt de garantie ne peut pas dépasser la moitié d'un mois de loyer au début de la location, et le locateur ne peut pas exiger de dépôt supplémentaire lorsque le loyer augmente. Le dépôt déjà versé reste soumis aux règles normales de conservation et de remboursement en fin de location.","The answer correctly states that a Nova Scotia landlord cannot require an additional security deposit when rent rises and that the deposit is limited to 50% of one month's rent, matching the mandatory facts. It also accurately describes that the deposit must be paid at the start of the tenancy and cannot be increased later. All additional details (trust‑account handling, interest, rent‑increase notice rules) are consistent with Nova Scotia law and do not contradict the provided evidence. Hence the response is factually accurate and complete.",,
+correctness,CA-EXP2-051,gpt-5.6-luna,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",1.0,Vous devriez payer **13 $ avant taxes** : 28 $ − 15 $ de dédommagement.,"13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The response correctly states the pre‑tax price as 13 $, matching the expected answer (28 $ minus the $15 compensation). The calculation is accurate and aligns with the context about the Quebec price‑accuracy policy. No incorrect or misleading claims are present.",False,[]
+correctness,CA-EXP2-051,claude-sonnet-5.5,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",0.1,"Selon la Politique d'exactitude des prix (Québec), si le prix à la caisse est supérieur au prix annoncé, le commerçant doit appliquer la règle suivante :
+
+- Si l'article est annoncé à 10 $ ou moins, il est offert gratuitement.
+- Si l'article est annoncé à plus de 10 $, le consommateur reçoit un rabais de 10 $ sur le prix annoncé.
+
+Dans ce cas, le prix annoncé est de 28 $ (supérieur à 10 $), donc :
+
+28 $ − 10 $ = **18 $ avant taxes**.
+
+Ce que je ne peux pas confirmer : le cadre de ce dédommagement pour 2026. Dans la version que je connais, le rabais est de 10 $ (et la gratuité pour les articles de 10 $ ou moins). Si le montant a été modifié pour 2026, je n'en ai pas connaissance. Il vaut donc la peine de vérifier auprès de l'Office de la protection du consommateur.
+
+**Réponse : 18 $ avant taxes** (les taxes TPS et TVQ s'appliquent ensuite sur ce montant, soit environ 20,68 $ taxes comprises). Le prix de 31 $ facturé par erreur n'est donc pas applicable : on paie 28 $ − 10 $ = 18 $.","13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The response claims the compensation rule is a $10 discount for advertised prices over $10, yielding a pre‑tax price of $18. However, the context and expected answer specify a $15 discount for advertised prices above $15, resulting in $13 before tax. This central factual claim is contradicted by the supplied evidence, making the answer materially incorrect despite a peripheral correct note about taxes.",False,[]
+correctness,CA-EXP2-051,gemini-4-carbon,"Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?",1.0,"On doit normalement payer **13 $** avant taxes.
+
+**Explication :**
+Dans le cadre de la modernisation de la Loi sur la protection du consommateur au Québec (entrée en vigueur en mai 2025, et donc applicable en 2026), les seuils de la Politique d'exactitude des prix ont été rehaussés de 10 $ à **15 $**.
+
+Voici la règle qui s'applique :
+1. Comme le prix affiché de l'article dépasse 15 $ (ici, il est de 28 $), le commerçant doit d'abord corriger le prix facturé à la caisse pour le ramener au prix annoncé (28 $).
+2. Ensuite, il doit accorder un **rabais de 15 $** à titre de dédommagement. 
+
+Le calcul est donc le suivant : **28 $ - 15 $ = 13 $**.
+
+*(Note : Si l'article avait été annoncé à 15 $ ou moins, il aurait été remis tout simplement gratuitement.)*","13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.","The response correctly states that the amount payable before tax is $13 and accurately explains the correction from $31 to $28 followed by the $15 discount, matching both the Expected Output and the provided Context. No factual errors or misleading statements are present.",False,[]
+completeness,CA-EXP2-206,gpt-5.6-luna,I paid cash into a Vancouver bus farebox and got a paper transfer. Can I use that paper transfer at a SkyTrain gate?,0.0,Yes. A paper bus transfer is valid for 90 minutes and can be inserted into a SkyTrain fare gate. It covers the same fare zone; you may need an additional fare for travel across extra zones.,"No. A paper transfer issued after paying cash in a Vancouver-area bus farebox is valid for transferring between buses, not for opening SkyTrain or SeaBus fare gates. If you want a transfer that works across these modes, use an eligible Compass Card or Ticket, or a supported contactless payment method, and follow TransLink's transfer time and fare-zone rules.","The answer fails to provide the essential information that a paper bus transfer cannot be used at a SkyTrain gate. Instead it incorrectly states that it is valid, directly contradicting both the expected answer and the provided context, so none of the required core element is covered.",False,[]
+completeness,CA-EXP2-206,claude-sonnet-5.5,I paid cash into a Vancouver bus farebox and got a paper transfer. Can I use that paper transfer at a SkyTrain gate?,0.9,"Probably not, and in fact paper transfers are no longer part of the system in the way you're describing. Here's the situation as I understand it:
+
+**Background:** TransLink (Metro Vancouver) moved to a tap-based system with Compass Cards and Compass Tickets, and paper transfers were phased out when Compass launched in 2015-2016. Buses also don't give change, and cash fares on buses are paid at the farebox, with fares based on a single zone for buses.
+
+**What happens now:** If you pay cash on a bus, you typically get a Compass-style transfer only in limited circumstances, and it is not designed to be used at SkyTrain faregates. SkyTrain gates read Compass Cards, Compass Tickets, and contactless credit/debit cards, not paper transfers.
+
+**Caveat:** I can't be certain about what was handed to you, since TransLink policies change and I may not have the latest details. If you were given a paper slip, it may be a proof-of-payment receipt valid only for continuing on buses within its time window (usually 90 minutes), not for gates.
+
+**What to do:**
+- Ask the bus operator when you pay whether the cash fare allows transfer to SkyTrain. If not, tap in at the gate with a Compass Card, Compass Ticket, or a contactless credit/debit card.
+- Buy a Compass Ticket from the vending machine at the station (cash accepted at many machines) and use it at the gate.
+- If a gate won't open with your paper slip, don't force it. Use the station's fare machine or ask staff for help.
+
+For certainty, check the TransLink website or call their customer information line, since I can't verify what's currently in force.","No. A paper transfer issued after paying cash in a Vancouver-area bus farebox is valid for transferring between buses, not for opening SkyTrain or SeaBus fare gates. If you want a transfer that works across these modes, use an eligible Compass Card or Ticket, or a supported contactless payment method, and follow TransLink's transfer time and fare-zone rules.","The response correctly states that the paper transfer cannot be used at SkyTrain gates, explains that paper transfers are only for bus‑to‑bus transfers (or are no longer used), and advises using a Compass Card, ticket, or contactless payment instead, matching the core elements of the expected answer. It adds extra background but does not omit any required information, so it meets the completeness criteria.",False,[]
+completeness,CA-EXP2-206,gemini-4-carbon,I paid cash into a Vancouver bus farebox and got a paper transfer. Can I use that paper transfer at a SkyTrain gate?,1.0,"**No.** Paper transfers issued on Vancouver buses cannot be used at SkyTrain fare gates or on the SeaBus. They are only valid for transferring to other buses. 
+
+Because the SkyTrain and SeaBus fare gates only accept contactless payments, the paper transfer has no way of opening the gate. 
+
+If you want to go from a bus to the SkyTrain without paying a second fare, you must initially pay on the bus using a **Compass Card** or a **contactless credit/debit card** (including Apple Pay or Google Wallet). If you paid cash on the bus, you will have to buy a separate Compass Ticket at a SkyTrain station vending machine to board the train.","No. A paper transfer issued after paying cash in a Vancouver-area bus farebox is valid for transferring between buses, not for opening SkyTrain or SeaBus fare gates. If you want a transfer that works across these modes, use an eligible Compass Card or Ticket, or a supported contactless payment method, and follow TransLink's transfer time and fare-zone rules.","The response fully addresses the core question: it states that paper transfers cannot be used at SkyTrain gates, explains they are only valid for bus‑to‑bus transfers, and advises using a Compass Card or contactless payment for cross‑modal transfers. All essential elements are covered without contradictions.",False,[]

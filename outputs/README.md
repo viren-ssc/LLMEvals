@@ -24,3 +24,7 @@ Historical paths remain because locked manifests and existing commands refer to 
 The final per-run Excel, CSV, JSONL and reports, plus selected combined comparison exports, are explicitly included in Git. Their inventory and hashes are in `config/repository/final_exports.json`. Other runtime files remain local/ignored. GitHub may not preview large CSV/JSONL files or Excel workbooks: open the file page and use **Download raw file**. A clone provides the actual files without relying on GitHub's preview.
 
 Final exports are sufficient for analysis, but not for checkpoint resume. Keep the original local runtime/checkpoint bundle separately if you need to resume/revalidate a historical experiment.
+## Later four-model exports
+
+The final handover additionally includes explicitly allowlisted November 13 v2 model/phase scoring exports and November 16 reports. Start with [latest results](../docs/latest_results.md). Exact original report manifests and dependencies are retained; raw/checkpoint folders remain ignored. Report exports do not constitute a historical resume bundle.
+

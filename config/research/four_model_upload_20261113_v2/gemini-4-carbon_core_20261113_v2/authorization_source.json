@@ -1,0 +1,6 @@
+{
+  "verbatim_instruction": "Lets move on if there is nothing needed. Also make sure the scoring happens at the highest concurrency so that we can finish this faster. Lets move!",
+  "prior_scope": "Four uploaded models, all seven Canadian-ness plus correctness and completeness metrics",
+  "experiment_sha256": "0c51bd12dfdb791e17e029be4df60bdbd11f452aff5f37fb62a0a631e3bf63a9",
+  "execution_permission_only": true
+}

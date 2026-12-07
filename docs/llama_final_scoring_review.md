@@ -1,3 +1,5 @@
+Historical supporting artifacts below require the original local runtime bundle; they are not included in Git. Paths are retained as provenance, not published download links.
+
 # Final Llama pilot scoring review
 
 **Technical data, request and checkpoint checks pass. Scoring-quality clearance is conditional: four metric judgments need targeted interpretation/adjudication. The full 1,814-evaluation run has not started.**
@@ -6,7 +8,7 @@ No Llama answers, authoritative rubrics, fixed steps, saved judge scores or prod
 
 ## Four flagged cases: all nine metric judgments
 
-The complete questions, Llama answers, reference answers, supporting summaries, original reasons, and applicable fixed rubrics were inspected. The self-contained [detailed review](../outputs/evaluations/llama_pilot_20261106_v1/scoring_review/detailed_review.json) retains all of them; [review CSV](../outputs/evaluations/llama_pilot_20261106_v1/scoring_review/review_summary.csv) provides the decision table.
+The complete questions, Llama answers, reference answers, supporting summaries, original reasons, and applicable fixed rubrics were inspected. The self-contained detailed review (`../outputs/evaluations/llama_pilot_20261106_v1/scoring_review/detailed_review.json`; local runtime bundle) retains all of them; review CSV (`../outputs/evaluations/llama_pilot_20261106_v1/scoring_review/review_summary.csv`; local runtime bundle) provides the decision table.
 
 | Question | Metric | Score | Assessment | Recommended action |
 |---|---|---:|---|---|

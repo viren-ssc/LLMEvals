@@ -1,0 +1,105 @@
+{
+  "results": {
+    "questions": 756,
+    "languages": {
+      "fr": 352,
+      "en": 404
+    },
+    "primary": {
+      "M5": 72,
+      "M2": 161,
+      "M7": 75,
+      "M6": 95,
+      "M3": 233,
+      "M4": 61,
+      "M1": 59
+    },
+    "applicable": {
+      "M5": 174,
+      "M6": 253,
+      "M7": 638,
+      "M2": 234,
+      "M4": 112,
+      "M3": 327,
+      "M1": 76
+    },
+    "runs": [
+      {
+        "model": "gpt-5.6-luna",
+        "phase": "core",
+        "judgments": 1814,
+        "failed": 0,
+        "source_sha256": "556b67ea684beebd7c4f3f752ed00dbd42991f9d3abd30df70c2bbe7391019e2"
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "phase": "quality",
+        "judgments": 1512,
+        "failed": 0,
+        "source_sha256": "2881843b9b33824af78910916d13b1c77f3e15330f3507b0a834eb59ba081d18"
+      },
+      {
+        "model": "claude-sonnet-5.5",
+        "phase": "core",
+        "judgments": 1814,
+        "failed": 0,
+        "source_sha256": "1ca0abfdd366e66fbf61a4d807f87edb714fb818443405c802c350043ebed2c8"
+      },
+      {
+        "model": "claude-sonnet-5.5",
+        "phase": "quality",
+        "judgments": 1512,
+        "failed": 0,
+        "source_sha256": "479a1d6b4b1ae10e48a65dab5f451d664ae0f0565573cbe5245148e9491772a8"
+      },
+      {
+        "model": "gemini-4-carbon",
+        "phase": "core",
+        "judgments": 1814,
+        "failed": 0,
+        "source_sha256": "8dff55efbd9baed02b1d5c68e086a0ca64dd03dd468015d2b4c2186cf66031df"
+      },
+      {
+        "model": "gemini-4-carbon",
+        "phase": "quality",
+        "judgments": 1512,
+        "failed": 0,
+        "source_sha256": "c50946914ea664a59eaa5cf81205d25800722a8964d4ad07183d4a831c0a3b19"
+      },
+      {
+        "model": "grok-4.7",
+        "phase": "core",
+        "judgments": 1814,
+        "failed": 0,
+        "source_sha256": "ba60887535aa9a5aa31872d0e0e05813c6e2348bb3e3204f35998bc1f4926e09"
+      },
+      {
+        "model": "grok-4.7",
+        "phase": "quality",
+        "judgments": 1512,
+        "failed": 0,
+        "source_sha256": "359ebbf38db776d5b64a15ad591917157ee36ce2bc99f359eaaab0d8448a3b2e"
+      }
+    ],
+    "total_judgments": 13304,
+    "reports": [
+      {
+        "report": "three_models_nine_metrics_20261116",
+        "output_hashes": 28,
+        "source_hashes": 31
+      },
+      {
+        "report": "grok_nine_metrics_20261116",
+        "output_hashes": 36,
+        "source_hashes": 20
+      }
+    ]
+  },
+  "judge_calls": 0,
+  "history": {
+    "reachable_blobs": 392,
+    "findings": [],
+    "blobs_over_50_mib": [],
+    "limitation": "Pattern and known-local-secret screening cannot certify absence of all confidential material."
+  }
+}

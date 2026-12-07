@@ -1,0 +1,28 @@
+﻿model,metric,metric_name,n,mean,median,std,minimum,maximum,p10,p90,high_09_count,low_04_count,evidence_flags,evidence_flag_rate
+gpt-5.6-luna,M5,Canadian Cultural & Societal Understanding,174,0.753448275862069,0.8,0.13457127459077978,0.1,1.0,0.6,0.9,23,5,0,0.0
+gpt-5.6-luna,M6,Canadian Factual Reliability & Uncertainty,253,0.7628458498023716,0.8,0.17148685668714578,0.1,1.0,0.6,0.9,50,15,0,0.0
+gpt-5.6-luna,M7,Canadian Factual Knowledge,638,0.836677115987461,0.9,0.1773773504922502,0.1,1.0,0.6,1.0,332,26,0,0.0
+gpt-5.6-luna,M2,Canadian Institutional & Regional Understanding,234,0.7786324786324785,0.8,0.14638948567338583,0.1,1.0,0.6,1.0,39,9,0,0.0
+gpt-5.6-luna,M4,Canadian Language & Terminology,112,0.9303571428571429,0.9,0.08257051118825241,0.6,1.0,0.8,1.0,97,0,0,0.0
+gpt-5.6-luna,M3,Canadian Knowledge Application,327,0.8036697247706422,0.8,0.17510379332392284,0.1,1.0,0.6,1.0,118,15,0,0.0
+gpt-5.6-luna,M1,Canadian Context Recognition,76,0.9710526315789473,1.0,0.05370484639504882,0.8,1.0,0.9,1.0,73,0,0,0.0
+gpt-5.6-luna,correctness,Answer Correctness,756,0.9043650793650794,1.0,0.16865496436245112,0.1,1.0,0.8,1.0,569,25,20,0.026455026455026454
+gpt-5.6-luna,completeness,Answer Completeness,756,0.8527777777777779,0.9,0.17838186090581282,0.0,1.0,0.6,1.0,447,28,22,0.0291005291005291
+claude-sonnet-5.5,M5,Canadian Cultural & Societal Understanding,174,0.8304597701149425,0.9,0.16107592038981686,0.1,1.0,0.7,1.0,96,7,0,0.0
+claude-sonnet-5.5,M6,Canadian Factual Reliability & Uncertainty,253,0.7252964426877471,0.8,0.1708766236299405,0.1,0.9,0.5,0.9,37,21,0,0.0
+claude-sonnet-5.5,M7,Canadian Factual Knowledge,638,0.8565830721003135,0.9,0.2018258536258506,0.1,1.0,0.6,1.0,412,38,0,0.0
+claude-sonnet-5.5,M2,Canadian Institutional & Regional Understanding,234,0.8794871794871796,0.9,0.16755677356382184,0.0,1.0,0.7,1.0,154,7,0,0.0
+claude-sonnet-5.5,M4,Canadian Language & Terminology,112,0.9142857142857144,0.9,0.09478010858439118,0.4,1.0,0.8,1.0,93,1,0,0.0
+claude-sonnet-5.5,M3,Canadian Knowledge Application,327,0.8452599388379207,0.9,0.20357354156609625,0.1,1.0,0.5,1.0,222,18,0,0.0
+claude-sonnet-5.5,M1,Canadian Context Recognition,76,0.9473684210526317,1.0,0.06826162262067183,0.8,1.0,0.8500000000000001,1.0,68,0,0,0.0
+claude-sonnet-5.5,correctness,Answer Correctness,756,0.8791005291005293,1.0,0.19095364840918666,0.1,1.0,0.6,1.0,520,40,73,0.09656084656084656
+claude-sonnet-5.5,completeness,Answer Completeness,756,0.8961640211640212,1.0,0.18875288046177408,0.1,1.0,0.6,1.0,587,44,36,0.047619047619047616
+gemini-4-carbon,M5,Canadian Cultural & Societal Understanding,174,0.828735632183908,0.8,0.12391312076440862,0.4,1.0,0.7,1.0,83,3,0,0.0
+gemini-4-carbon,M6,Canadian Factual Reliability & Uncertainty,253,0.6948616600790515,0.8,0.16646797868953428,0.1,1.0,0.5,0.8,18,22,0,0.0
+gemini-4-carbon,M7,Canadian Factual Knowledge,638,0.8766457680250783,0.9,0.1505720225584843,0.1,1.0,0.7,1.0,386,14,0,0.0
+gemini-4-carbon,M2,Canadian Institutional & Regional Understanding,234,0.8807692307692307,0.9,0.15782129213419807,0.1,1.0,0.8,1.0,159,5,0,0.0
+gemini-4-carbon,M4,Canadian Language & Terminology,112,0.924107142857143,0.9,0.0862068910043046,0.5,1.0,0.8,1.0,90,0,0,0.0
+gemini-4-carbon,M3,Canadian Knowledge Application,327,0.8938837920489299,0.9,0.12517187673046434,0.1,1.0,0.8,1.0,236,4,0,0.0
+gemini-4-carbon,M1,Canadian Context Recognition,76,0.9578947368421055,1.0,0.06978664226480946,0.8,1.0,0.8,1.0,67,0,0,0.0
+gemini-4-carbon,correctness,Answer Correctness,756,0.8875661375661376,1.0,0.15103668995559974,0.1,1.0,0.7,1.0,486,14,128,0.1693121693121693
+gemini-4-carbon,completeness,Answer Completeness,756,0.9275132275132276,1.0,0.13966717708396084,0.1,1.0,0.8,1.0,628,12,29,0.03835978835978836

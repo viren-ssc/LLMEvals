@@ -1,0 +1,14 @@
+{
+  "status": "EXECUTION_AUTHORIZED",
+  "execution_authorized": true,
+  "authorized_by": "User instruction in this conversation; see authorization_source.json",
+  "authorized_at": "2026-11-14T01:16:29.365641+00:00",
+  "authorization_statement": "I authorize run grok-4.7_core_20261113_v2: 1,814 grok-4.7 metric evaluations using the locked v2 configuration, labelled AI-provisional, pending calibration. This is execution permission only, not scientific or team approval.",
+  "experiment_sha256": "602c26dcebec06130ed27a5ecf0d1b8f331c5b779d2e02df0c7b44fcbc2c1d1c",
+  "run_id": "grok-4.7_core_20261113_v2",
+  "scope": "One complete provisional experiment plus identical-configuration missing/failed-task resumption",
+  "scientific_validity_approved": false,
+  "team_approval": false,
+  "rubric_empirically_calibrated": false,
+  "result_label": "AI-provisional, pending calibration"
+}

@@ -1,0 +1,21 @@
+﻿evaluation_metric,grouping,planned,successful,mean_score,evidence_review_required,result_label,language,original_primary_metric
+completeness,evaluation_metric,756,756,0.8961640211640212,36,"AI-provisional, pending calibration",,
+correctness,evaluation_metric,756,756,0.8791005291005292,73,"AI-provisional, pending calibration",,
+completeness,evaluation_metric/language,404,404,0.9081683168316831,18,"AI-provisional, pending calibration",en,
+completeness,evaluation_metric/language,352,352,0.8823863636363637,18,"AI-provisional, pending calibration",fr,
+correctness,evaluation_metric/language,404,404,0.8948019801980198,37,"AI-provisional, pending calibration",en,
+correctness,evaluation_metric/language,352,352,0.8610795454545456,36,"AI-provisional, pending calibration",fr,
+completeness,evaluation_metric/original_primary_metric,59,59,0.9491525423728814,0,"AI-provisional, pending calibration",,M1
+completeness,evaluation_metric/original_primary_metric,161,161,0.9086956521739131,4,"AI-provisional, pending calibration",,M2
+completeness,evaluation_metric/original_primary_metric,233,233,0.8557939914163091,13,"AI-provisional, pending calibration",,M3
+completeness,evaluation_metric/original_primary_metric,61,61,0.9262295081967213,2,"AI-provisional, pending calibration",,M4
+completeness,evaluation_metric/original_primary_metric,72,72,0.8847222222222223,5,"AI-provisional, pending calibration",,M5
+completeness,evaluation_metric/original_primary_metric,95,95,0.9168421052631578,5,"AI-provisional, pending calibration",,M6
+completeness,evaluation_metric/original_primary_metric,75,75,0.9133333333333333,7,"AI-provisional, pending calibration",,M7
+correctness,evaluation_metric/original_primary_metric,59,59,0.9338983050847458,4,"AI-provisional, pending calibration",,M1
+correctness,evaluation_metric/original_primary_metric,161,161,0.8801242236024844,20,"AI-provisional, pending calibration",,M2
+correctness,evaluation_metric/original_primary_metric,233,233,0.8484978540772532,19,"AI-provisional, pending calibration",,M3
+correctness,evaluation_metric/original_primary_metric,61,61,0.9311475409836065,1,"AI-provisional, pending calibration",,M4
+correctness,evaluation_metric/original_primary_metric,72,72,0.8625,12,"AI-provisional, pending calibration",,M5
+correctness,evaluation_metric/original_primary_metric,95,95,0.8989473684210527,13,"AI-provisional, pending calibration",,M6
+correctness,evaluation_metric/original_primary_metric,75,75,0.8773333333333333,4,"AI-provisional, pending calibration",,M7

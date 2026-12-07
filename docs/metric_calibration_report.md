@@ -1,3 +1,5 @@
+Historical supporting artifacts below require the original local runtime bundle; they are not included in Git. Paths are retained as provenance, not published download links.
+
 # Final proposed Canadianness metrics: observed calibration findings
 
 Date: **2026-11-03**. Metric version: **2026-11-03-v1**. Authoritative JSON SHA-256: `bb9889807b7babc8feed6a97ddd0c12c0fa334627e5d295017167fbd0a767cb2`.
@@ -59,9 +61,9 @@ These are small synthetic checks, not evidence of general cultural validity, bil
 
 The initial machine-generated reports are preserved. A report-only update added numerical tolerance for floating-point comparisons: a 0.1 difference represented as `0.10000000000000009` is now correctly treated as within the 0.1 diagnostic tolerance, and a mathematically 0.2 spread is not missed because of binary representation. **No scores, judge outputs, dataset records, selected steps or rubrics changed.**
 
-Use the corrected detailed [report](../outputs/calibration/final_v1_calibration_20261103_01/reports/analysis_v2/metric_calibration_report.md) and [summary workbook](../outputs/calibration/final_v1_calibration_20261103_01/reports/analysis_v2/calibration_summary.xlsx). It contains **24 diagnostic flags** across synthetic range misses and repeated-spread checks. These flags are review prompts, not 24 proven scoring errors. All individual raw outputs and interpreted scores remain in the main run directory. The original report's one false tolerance-boundary failure is retained for auditability; it should not be used as evidence of judge inconsistency.
+Use the corrected detailed report (`../outputs/calibration/final_v1_calibration_20261103_01/reports/analysis_v2/metric_calibration_report.md`; local runtime bundle) and summary workbook (`../outputs/calibration/final_v1_calibration_20261103_01/reports/analysis_v2/calibration_summary.xlsx`; local runtime bundle). It contains **24 diagnostic flags** across synthetic range misses and repeated-spread checks. These flags are review prompts, not 24 proven scoring errors. All individual raw outputs and interpreted scores remain in the main run directory. The original report's one false tolerance-boundary failure is retained for auditability; it should not be used as evidence of judge inconsistency.
 
-The [human-review workbook](../outputs/calibration/final_v1_calibration_20261103_01/human_calibration_review.xlsx) contains all applicable pairs, references, evidence statuses, rubric descriptions and all repeat explanations. Human identity, score and comment cells are blank. Judge score/reason/difference columns and revealing synthetic IDs are hidden initially to reduce anchoring. Reviewers should score independently before revealing those columns. Actual labels can be analyzed with `compare-human`; no human agreement has yet been measured.
+The human-review workbook (`../outputs/calibration/final_v1_calibration_20261103_01/human_calibration_review.xlsx`; local runtime bundle) contains all applicable pairs, references, evidence statuses, rubric descriptions and all repeat explanations. Human identity, score and comment cells are blank. Judge score/reason/difference columns and revealing synthetic IDs are hidden initially to reduce anchoring. Reviewers should score independently before revealing those columns. Actual labels can be analyzed with `compare-human`; no human agreement has yet been measured.
 
 ## Readiness conclusion
 

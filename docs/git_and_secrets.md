@@ -1,6 +1,6 @@
 # Git setup and credentials
 
-Git is initialized locally on `main`. The initial files are grouped into purpose-specific commits at the user's request. No remote or push is configured automatically.
+Git is initialized on `main`. The configured remote is `https://github.com/viren-ssc/LLMEvals.git`; the user confirmed public distribution approval on 2026-12-07. Earlier initial-setup instructions below are historical; do not add a duplicate origin or change visibility. See the [handover](handover/README.md) for delivery verification and remaining runtime-bundle requirements.
 
 ## Review and push
 

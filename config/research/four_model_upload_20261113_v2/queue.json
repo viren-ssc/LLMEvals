@@ -1,0 +1,20 @@
+{
+  "queue_id": "four_model_upload_20261113_v2",
+  "models": [
+    "gpt-5.6-luna",
+    "claude-sonnet-5.5",
+    "gemini-4-carbon",
+    "grok-4.7"
+  ],
+  "concurrency": 4,
+  "selection": "Fastest tested: 36.82 successes/min at 4 workers vs 33.45 at 8 and 30.83 at 16; global maximum not established",
+  "source_sha256": "239a8c1e82403e474cff6bd7c9a6b471db4392391bdc5aa77096b19a1bb08afe",
+  "total_tasks": 13304,
+  "tasks_per_model": 3326,
+  "sequential_model_runs": true,
+  "context_policy": "Use exact historical CORE context per user's constant-conditions instruction; uploaded contexts retained in source_records.jsonl and this report. Answers unchanged.",
+  "software_sha256": {
+    "scripts/run_four_model_experiment.py": "3f84adea4121f88c213d95499e806d93a0bf6271c478f770abd2450ac8bd7c8a"
+  },
+  "verbatim_execution_instruction": "Lets move on if there is nothing needed. Also make sure the scoring happens at the highest concurrency so that we can finish this faster. Lets move!"
+}

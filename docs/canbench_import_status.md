@@ -1,0 +1,9 @@
+# NRC CAN-Bench: separate, incomplete local import
+
+CAN-Bench is not the Canadian-ness CORE benchmark, its seven GEval metrics, or the November four-model CORE experiment. Loose files under `config/` and two ZIPs under `canbench/` were untracked at handover. The import instructions describe a separate standard-library HTTPS scorer with archived MCQ/non-MCQ prompts, not DeepEval. No CAN-Bench evaluation was run during this delivery.
+
+Several loose download filenames do not match their contents: `config/canbench_responses.py` begins with ZIP magic; `config/canbench_scoring.py` contains JSONL judgments; `config/checkpoint.py` is an Office ZIP; `config/dataset_manifest.json` contains a prompt; both apparent `.docx` reports are plain text. They cannot be treated as runnable Python, valid JSON manifests or final Office reports. No file has been renamed, repaired or deleted to guess its identity.
+
+The local `import-manifest.json` describes a 1,528-response Claude Sonnet scope and is not proof of completed scoring. Duplicate downloaded manifests/judgments and loose prompts do not establish one canonical final package. These imports and archives remain local and ignored; their hashes/type classification are recorded in the private local handover inventory. Recover and verify the complete original package and checksums before making a separate CAN-Bench release. Validate archive paths and inspect contents, confirm canonical scorer/dataset/report identities, retain frozen prompts and obtain the protocol's execution authorization before any network request.
+
+The published delivery therefore makes no claim of final CAN-Bench coverage, scores or a comprehensive CAN-Bench report. This prevents confusing malformed local downloads with the reproducible CORE implementation. Public distribution approval was received for this repository on 2026-12-07; this exclusion concerns package integrity, not a newly inferred distribution restriction.

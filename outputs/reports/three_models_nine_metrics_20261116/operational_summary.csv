@@ -1,0 +1,7 @@
+﻿model,phase,planned,successful,saved_attempts,failed_historical_attempts,latest_retried_tasks,scoring_http_attempts,http_status_counts,reported_tokens,usage_missing_events
+gpt-5.6-luna,core,1814,1814,1818,4,4,1827,"{""200"": 1814, ""network_or_timeout"": 13}",3506245,13
+gpt-5.6-luna,quality,1512,1512,1516,4,4,1549,"{""200"": 1512, ""network_or_timeout"": 37}",4060786,37
+claude-sonnet-5.5,core,1814,1814,1822,8,8,1840,"{""200"": 1814, ""500"": 4, ""network_or_timeout"": 18, ""403"": 4}",4249747,26
+claude-sonnet-5.5,quality,1512,1512,1512,0,0,1512,"{""200"": 1512}",4686208,0
+gemini-4-carbon,core,1814,1814,1818,4,4,1826,"{""200"": 1814, ""network_or_timeout"": 12}",4315411,12
+gemini-4-carbon,quality,1512,1512,1516,4,4,1524,"{""200"": 1512, ""network_or_timeout"": 12}",4698534,12

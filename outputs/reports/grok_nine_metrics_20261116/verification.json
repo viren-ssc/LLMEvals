@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "final_judgments": 3326,
+  "successful": 3326,
+  "failed": 0,
+  "pending": 0,
+  "original_summary_checks": 9,
+  "paired_comparisons": 27,
+  "score_band_counts_verified": true,
+  "exact_answers_preserved": true,
+  "paired_evidence_verified": true,
+  "html_tables": 23
+}

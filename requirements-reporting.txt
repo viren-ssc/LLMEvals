@@ -1,0 +1,6 @@
+# Optional saved-result report generation; core judge versions remain in requirements-lock.txt.
+-r requirements-lock.txt
+# Report scripts import numpy directly; this version is pinned in the core lock.
+markdown-it-py==4.2.0
+# Windows ZoneInfo support for historical report timestamps.
+tzdata==2026.6

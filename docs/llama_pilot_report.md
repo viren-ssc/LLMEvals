@@ -1,3 +1,5 @@
+Historical supporting artifacts below require the original local runtime bundle; they are not included in Git. Paths are retained as provenance, not published download links.
+
 # Llama-only provisional pilot ? 2026-11-06
 
 **Technical pilot passed. Full 1,814-evaluation run has not started and awaits user review and the existing production approval gate.**
@@ -68,10 +70,10 @@ Provisional pilot means below describe only this small selected set, not benchma
 
 ## Review artifacts and workload
 
-- [Review workbook](../outputs/evaluations/llama_pilot_20261106_v1/pilot_review.xlsx): every individual score/reason, original question/Llama answer/reference/context, blank human-review fields, metric/language/role summaries, and verbatim 42 steps plus 35 rubric bands.
-- [Individual JSONL](../outputs/evaluations/llama_pilot_20261106_v1/question_scores.jsonl) and [CSV](../outputs/evaluations/llama_pilot_20261106_v1/question_scores.csv).
-- [Per-metric/language/role CSV](../outputs/evaluations/llama_pilot_20261106_v1/metric_summaries.csv).
-- [Request audit](../outputs/evaluations/llama_pilot_20261106_v1/request_audit.json), [resume check](../outputs/evaluations/llama_pilot_20261106_v1/resume_check.json), [acceptance](../outputs/evaluations/llama_pilot_20261106_v1/pilot_acceptance.json), and immutable `records/` plus `raw/` request/response files in the same run directory. No authorization headers or keys were recorded.
+- Review workbook (`../outputs/evaluations/llama_pilot_20261106_v1/pilot_review.xlsx`; local runtime bundle): every individual score/reason, original question/Llama answer/reference/context, blank human-review fields, metric/language/role summaries, and verbatim 42 steps plus 35 rubric bands.
+- Individual JSONL (`../outputs/evaluations/llama_pilot_20261106_v1/question_scores.jsonl`; local runtime bundle) and CSV (`../outputs/evaluations/llama_pilot_20261106_v1/question_scores.csv`; local runtime bundle).
+- Per-metric/language/role CSV (`../outputs/evaluations/llama_pilot_20261106_v1/metric_summaries.csv`; local runtime bundle).
+- Request audit (`../outputs/evaluations/llama_pilot_20261106_v1/request_audit.json`; local runtime bundle), resume check (`../outputs/evaluations/llama_pilot_20261106_v1/resume_check.json`; local runtime bundle), acceptance (`../outputs/evaluations/llama_pilot_20261106_v1/pilot_acceptance.json`; local runtime bundle), and immutable `records/` plus `raw/` request/response files in the same run directory. No authorization headers or keys were recorded.
 
 Full run is staged as 756 immutable prepared cases and exactly 1,814 planned tasks. Baseline: 1,814 scoring requests plus discovery; retries add requests (up to nine HTTP attempts per logical generation under the existing nested bounds). Simple extrapolation from this real pilot is **82.1 minutes** sequentially. This is conditional and likely optimistic: selected pilot answers average **502 characters**, versus **1436** across the full dataset. Rate limits, context-window/output-token limits and changing gateway load remain unverified. No production throughput guarantee or statistical confidence claim is made.
 

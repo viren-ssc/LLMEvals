@@ -1,0 +1,14 @@
+{"metric": "M1", "role": "primary", "n": 59, "mean": 0.9610169491525424}
+{"metric": "M1", "role": "secondary", "n": 17, "mean": 0.9411764705882353}
+{"metric": "M2", "role": "primary", "n": 161, "mean": 0.7763975155279503}
+{"metric": "M2", "role": "secondary", "n": 73, "mean": 0.793150684931507}
+{"metric": "M3", "role": "primary", "n": 233, "mean": 0.8072961373390559}
+{"metric": "M3", "role": "secondary", "n": 94, "mean": 0.8191489361702128}
+{"metric": "M4", "role": "primary", "n": 61, "mean": 0.9229508196721311}
+{"metric": "M4", "role": "secondary", "n": 51, "mean": 0.9352941176470587}
+{"metric": "M5", "role": "primary", "n": 72, "mean": 0.7694444444444444}
+{"metric": "M5", "role": "secondary", "n": 102, "mean": 0.7803921568627449}
+{"metric": "M6", "role": "primary", "n": 95, "mean": 0.7852631578947369}
+{"metric": "M6", "role": "secondary", "n": 158, "mean": 0.7658227848101266}
+{"metric": "M7", "role": "primary", "n": 75, "mean": 0.884}
+{"metric": "M7", "role": "secondary", "n": 563, "mean": 0.8351687388987568}

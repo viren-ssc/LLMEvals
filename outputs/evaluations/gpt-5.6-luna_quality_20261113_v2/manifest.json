@@ -1,0 +1,20 @@
+{
+  "run_id": "gpt-5.6-luna_quality_20261113_v2",
+  "evaluated_model": "gpt-5.6-luna",
+  "experiment_sha256": "65dbf0da25e609f1045707b06d243969ea4565d6913bcdd1ba37034d12065c52",
+  "execution_approval_sha256": "635cb22ad34bdb49e4f42e372ce16d599e613fe6444ab3b9783dd476c173dab7",
+  "metrics_sha256": "22acc150ba9d6d5f75b223bbfe5ac1bce0178168bb301dc01ae139199a8ab8cc",
+  "judge_configuration": {
+    "model": "gpt-oss-120b",
+    "endpoint": "https://litellm.dsai-sdia.ssc-spc.cloud-nuage.canada.ca/v1",
+    "timeout_seconds": 180.0,
+    "concurrency": 4,
+    "sampling": "gateway default; temperature/top_p omitted; determinism not established",
+    "min_seconds_between_task_starts": 0.25,
+    "transient_http_attempts": 3,
+    "validation_attempts": 3,
+    "stop_after_consecutive_failed_tasks": 5,
+    "retry_after_max_wait_seconds": 60
+  },
+  "result_label": "AI-provisional, pending calibration"
+}

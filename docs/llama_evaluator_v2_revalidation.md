@@ -1,3 +1,5 @@
+Historical supporting artifacts below require the original local runtime bundle; they are not included in Git. Paths are retained as provenance, not published download links.
+
 # Evaluator v2: focused Llama pilot revalidation
 
 **Decision: hold the unattended 1,814-task production run pending human adjudication and the existing frozen-configuration approval.** The one requested revalidation is complete; no further automatic scoring/refinement cycle is scheduled.
@@ -73,9 +75,9 @@ The hold recommendation is based on remaining interpretation problems, not on sc
 **Recommendation: do not proceed with unattended production yet.** The v2 implementation is technically validated, but the two booster judgments and optional-detail/band-justification problems show that the clarification is not consistently followed. Resolve the named band/scope decisions through a bounded human adjudication/sign-off, not an automatic score increase or another open-ended prompt iteration. No additional revalidation or benchmark development was started.
 `config/frozen/` still has no approved frozen metric configuration. User execution authorization and the existing human/frozen gate are required. The pilot path remains capped at 20 questions/60 metric assignments and cannot execute the 1,814-task plan. Final production wiring must use the reviewed fixed-rubric factory/checkpoint engine and preserve this gate; a prepared plan is not full-job authorization.
 
-- [Side-by-side workbook](../outputs/evaluations/llama_pilot_20261106_v2/pilot_review.xlsx), including both explanations and qualitative assessments on the Old vs new judgments sheet.
-- [Reviewed comparison CSV](../outputs/evaluations/llama_pilot_20261106_v2/reviewed_comparison.csv) and [JSON](../outputs/evaluations/llama_pilot_20261106_v2/reviewed_comparison.json): all 22 old/new scores, full reasons, roles and review findings.
-- [Configuration/technical acceptance](../outputs/evaluations/llama_pilot_20261106_v2/revalidation_acceptance.json) and [production decision](../outputs/evaluations/llama_pilot_20261106_v2/production_decision.json).
+- Side-by-side workbook (`../outputs/evaluations/llama_pilot_20261106_v2/pilot_review.xlsx`; local runtime bundle), including both explanations and qualitative assessments on the Old vs new judgments sheet.
+- Reviewed comparison CSV (`../outputs/evaluations/llama_pilot_20261106_v2/reviewed_comparison.csv`; local runtime bundle) and JSON (`../outputs/evaluations/llama_pilot_20261106_v2/reviewed_comparison.json`; local runtime bundle): all 22 old/new scores, full reasons, roles and review findings.
+- Configuration/technical acceptance (`../outputs/evaluations/llama_pilot_20261106_v2/revalidation_acceptance.json`; local runtime bundle) and production decision (`../outputs/evaluations/llama_pilot_20261106_v2/production_decision.json`; local runtime bundle).
 - New run also retains individual `records/`, raw payloads, request audit, baseline integrity ledger, resume proof, per-metric/language/role summaries and template snapshots.
 
 For audit-only reuse, `python scripts/revalidate_llama_pilot.py --resume` validates the v2 manifest and resumes the completed v2 run; it performs discovery but no new scoring. Do not resume the old v1 run with the new factory: the configuration mismatch is intentionally rejected. The original pilot documentation describes its historical v1 runtime.

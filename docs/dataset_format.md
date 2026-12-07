@@ -1,6 +1,6 @@
 # JSONL dataset import
 
-Use UTF-8 JSON, one object per line. Unknown fields, duplicate question/variant pairs, unknown/duplicate metric labels, empty questions/answers and malformed JSON are rejected. Explicit human applicability labels are required. The format can process the planned approximately 510 questions; those questions are not included or invented.
+Use UTF-8 JSON, one object per line. Unknown fields, duplicate question/variant pairs, unknown/duplicate metric labels, zero-length questions/answers and malformed JSON are rejected. The selected-column converter additionally rejects whitespace-only text and empty applicability. Explicit human applicability labels are required. This generic schema is not tied to a question count; the recorded CORE benchmark has 756 questions. The approximately 510-question plan in early notes is not the final implemented count.
 
 ```json
 {"question_id":"CAN-0001","question":"Who sets Manitoba public school curriculum?","model_answer":"The provincial education authority.","reference_answer":"The Manitoba provincial education authority.","reference_context":["Independently curated reference content goes here."],"source_urls":[],"reference_ids":["YOUR-CURATED-REF-ID"],"applicable_metrics":["M2","M7"],"model_variant":"base","provenance":"Describe original dataset, source and verification date","illustrative":true}

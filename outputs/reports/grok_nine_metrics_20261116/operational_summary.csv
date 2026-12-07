@@ -1,0 +1,3 @@
+﻿phase,planned,successful,failed,pending,saved_metric_attempts,historical_failed_attempts,retried_final_tasks,scoring_http_attempts,http_status_counts,reported_tokens,usage_missing_events,first_final_attempt_start_utc,last_completion_utc,elapsed_span_hours
+core,1814,1814,0,0,1814,0,0,1814,"{""200"": 1814}","{""completion_tokens"": 998981, ""prompt_tokens"": 2553039, ""total_tokens"": 3552020}",0,2026-11-16T17:17:16.271594+00:00,2026-11-16T18:19:35.193725+00:00,1.0385894808333334
+quality,1512,1512,0,0,1514,2,2,1520,"{""200"": 1512, ""network_or_timeout"": 8}","{""completion_tokens"": 924379, ""prompt_tokens"": 3181792, ""total_tokens"": 4106171}",8,2026-11-16T18:21:10.301391+00:00,2026-11-16T19:50:13.373027+00:00,1.4841865655555555

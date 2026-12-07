@@ -1,0 +1,14 @@
+{
+  "status": "EXECUTION_AUTHORIZED",
+  "execution_authorized": true,
+  "authorized_by": "User instruction in this conversation; see authorization_source.json",
+  "authorized_at": "2026-11-14T01:16:27.491351+00:00",
+  "authorization_statement": "I authorize run claude-sonnet-5.5_core_20261113_v2: 1,814 claude-sonnet-5.5 metric evaluations using the locked v2 configuration, labelled AI-provisional, pending calibration. This is execution permission only, not scientific or team approval.",
+  "experiment_sha256": "206d9e1379b6d7835a1069e0843c120936c63621e7db48b9fa1a6782ac293d81",
+  "run_id": "claude-sonnet-5.5_core_20261113_v2",
+  "scope": "One complete provisional experiment plus identical-configuration missing/failed-task resumption",
+  "scientific_validity_approved": false,
+  "team_approval": false,
+  "rubric_empirically_calibrated": false,
+  "result_label": "AI-provisional, pending calibration"
+}

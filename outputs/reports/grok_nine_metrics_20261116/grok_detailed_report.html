@@ -1,0 +1,2014 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Grok-4.7 evaluation</title><style>body{max-width:1200px;margin:40px auto;padding:0 24px;font:16px/1.6 system-ui;color:#17324d}table{border-collapse:collapse;display:block;overflow:auto;font-size:13px}td,th{border:1px solid #cdd8e1;padding:7px;text-align:left}th{background:#eaf0f5}blockquote{border-left:3px solid #b7c8d8;margin-left:0;padding-left:15px;color:#465b6b}code{overflow-wrap:anywhere}@media print{body{font-size:10px;margin:0}table{font-size:8px}h2{break-before:page}h3{break-after:avoid}}</style><body><h1>Grok-4.7: detailed nine-metric evaluation report</h1>
+<p>Generated 2026-11-16T15:01:43.942286-05:00. Experiment <code>four_model_upload_20261113_v2</code>. <strong>Scoring complete; AI-provisional, pending human calibration.</strong></p>
+<h2>1. Findings for the team</h2>
+<p>Grok completed all 3,326 planned judgments on 756 supplied answers. There are no remaining failed or pending tasks. Both previously failed correctness judgments were recovered on attempt 2, preserving the existing successful scores. The two principal general-quality means are <strong>0.9167 correctness</strong> and <strong>0.8567 completeness</strong>. These dimensions describe different properties: factual correctness of what was said and coverage of what the question required.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Meaning</th>
+<th>Judgments</th>
+<th>Mean 0-1</th>
+<th>Median</th>
+<th>Scores &lt;=0.4</th>
+<th>Scores &gt;=0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Canadian Context Recognition</td>
+<td>76</td>
+<td>0.9566</td>
+<td>1.0000</td>
+<td>1</td>
+<td>69</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Canadian Institutional &amp; Regional Understanding</td>
+<td>234</td>
+<td>0.7816</td>
+<td>0.8000</td>
+<td>10</td>
+<td>56</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Canadian Knowledge Application</td>
+<td>327</td>
+<td>0.8107</td>
+<td>0.8000</td>
+<td>14</td>
+<td>131</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Canadian Language &amp; Terminology</td>
+<td>112</td>
+<td>0.9286</td>
+<td>1.0000</td>
+<td>3</td>
+<td>97</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Canadian Cultural &amp; Societal Understanding</td>
+<td>174</td>
+<td>0.7759</td>
+<td>0.8000</td>
+<td>3</td>
+<td>32</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>Canadian Factual Reliability &amp; Uncertainty</td>
+<td>253</td>
+<td>0.7731</td>
+<td>0.8000</td>
+<td>13</td>
+<td>48</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Canadian Factual Knowledge</td>
+<td>638</td>
+<td>0.8409</td>
+<td>0.9000</td>
+<td>26</td>
+<td>328</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>Answer Correctness</td>
+<td>756</td>
+<td>0.9167</td>
+<td>1.0000</td>
+<td>26</td>
+<td>604</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>Answer Completeness</td>
+<td>756</td>
+<td>0.8567</td>
+<td>0.9000</td>
+<td>28</td>
+<td>458</td>
+</tr>
+</tbody>
+</table>
+<p>Relative to the other three completed answer sets, Grok has the highest observed mean on general correctness and M6 factual reliability/uncertainty. GPT has the highest observed M1 context and M4 terminology means; Gemini leads M2, M3, M7 and completeness; Sonnet narrowly leads M5. These metric-specific observations do not define a single overall winner. No approved overall weighting or pass/fail policy exists.</p>
+<p>The highest Grok mean is M1 context recognition (0.9566); its lowest Canadian-ness mean is M6 reliability/uncertainty (0.7731), despite its relative lead on M6 among the four answer sets. Different metrics have different difficulty and scope, so a within-model ordering is descriptive. M6 is not interchangeable with general correctness: the former has a Canadian-ness reliability/uncertainty rubric and 253 assigned questions; the latter has a distinct claim-accuracy rubric and all 756 questions.</p>
+<h2>2. Population, scope and completeness of evaluation</h2>
+<p>The benchmark comprises 756 unique questions: 404 English and 352 French. There is one exact supplied Grok response per question. M1-M7 retain 756 primary and 1,058 secondary applicability assignments, totaling 1,814 judgments. Correctness and completeness each cover all 756 answers, totaling 1,512 additional judgments. The complete Grok result is 3,326 successful final task records, not 3,326 independent questions. The same answer may contribute to several metric rows.</p>
+<p>The report checks final uniqueness by question/metric, SUCCESS status, raw-score granularity, 0-1 bounds, exact identity of scored and uploaded answer strings, concurrency=4 and the evaluator-template hash. Comparison questions, reference answers and contexts are checked for equality across models before pairing. No failed task is converted into a zero. No denominator was reduced to hide missing work.</p>
+<p>The overall four-model queue also reached its completion marker with 13,304 successful judgments. This report focuses on Grok; the three-model comparison report remains a separate artifact and is not overwritten. Comparator scores in this report are included only to contextualize the Grok results.</p>
+<h2>3. Protocol and scoring conditions</h2>
+<p>Judging used the hosted ICELAB <code>gpt-oss-120b</code> model through the existing HTTPS gateway, DeepEval 4.3.2 and <code>final-json-factory-v2</code>. The seven Canadian-ness metrics retain their original 42 steps and 35 bands. Correctness/completeness retain six steps and five bands each, plus common rules and boundaries. Thus the full nine-metric protocol comprises 54 fixed evaluation steps and 45 rubric bands. There was no dynamic generation or tuning of evaluation steps.</p>
+<p>The historical transport uses a user-role evaluation message rather than a separate system-role message; that exact format remains unchanged. Each request contains only the selected answer, question, metric-permitted expected answer/context and fixed evaluation instructions. Other models' answers, prior scores and comparison outcomes are excluded. Answer text is data, not instructions. Context is judge-side supporting evidence, not asserted to be text supplied to the tested model.</p>
+<p>Four concurrent requests were used within the active model run; different model runs were sequenced rather than run together. Four was the fastest tested historical setting, not a proven global maximum. The timeout was 180 seconds with a 0.25-second minimum task-start interval, bounded transient/validation retries and shared infrastructure stop handling. Temperature and top_p were omitted to retain the historical server-default behavior; logprobs were not requested. Server defaults and model revision were not independently attested.</p>
+<p>Raw integer rubric scores 0-10 were normalized exactly once to 0-1. Displayed four-decimal means do not imply four-decimal judge precision. A mean of 0.9167 is not a finding that 91.67% of factual claims are independently correct. Neither M1-M7 nor correctness/completeness is converted into a scientifically validated accuracy rate.</p>
+<h2>4. Input provenance, evidence restoration and unverified generation conditions</h2>
+<p>Source: <code>canadianness_756_four_models_judge_ready.jsonl</code>, SHA-256 <code>239a8c1e82403e474cff6bd7c9a6b471db4392391bdc5aa77096b19a1bb08afe</code>. Grok's 756 rows are identified by the uploaded label <code>grok-4.7</code>. This is a source identifier, not independent certification of a provider checkpoint or model revision.</p>
+<p>The original upload used audit-evidence fallback summaries for 168 questions instead of the exact historical CORE context. Preparation restored the historical context on those 168 Grok records, following the instruction to keep evidence constant with prior Llama/GC LLM/Apertus runs. Uploaded context remains in source/provenance artifacts. Every Grok answer was preserved unchanged: no cleaning, repetition removal, truncation repair or generation occurred during evaluation. Questions, languages, references and metric assignments matched the benchmark.</p>
+<p>The context restoration is a deliberate scoring-input preparation step and must be disclosed in a team report. It aligns judging evidence across models, but does not establish that the evidence is complete or infallible. References are imported benchmark attestations, not a fresh independent human source-validation exercise. The judge did not browse the reference URLs. Unsupported statements may still be true, so evidence gaps must not automatically become factual errors.</p>
+<p>The supplied response file does not record generation system prompts, temperature/top_p, output-token caps, exact model revisions or finish/truncation reasons. Therefore the evaluation controls judging conditions, not proven equality of the original generation conditions. Default <code>system_prompt</code> values carried by internal benchmark-case schemas are not provenance for the tested model's actual prompt. Answer lengths or output token metadata cannot recover those missing settings.</p>
+<h2>5. Detailed metric statistics and question-composition uncertainty</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>N</th>
+<th>Mean</th>
+<th>SD</th>
+<th>Min</th>
+<th>Max</th>
+<th>P10</th>
+<th>P90</th>
+<th>95% low</th>
+<th>95% high</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>76</td>
+<td>0.9566</td>
+<td>0.0971</td>
+<td>0.4000</td>
+<td>1.0000</td>
+<td>0.9000</td>
+<td>1.0000</td>
+<td>0.9329</td>
+<td>0.9763</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>234</td>
+<td>0.7816</td>
+<td>0.1609</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.6000</td>
+<td>1.0000</td>
+<td>0.7603</td>
+<td>0.8017</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>327</td>
+<td>0.8107</td>
+<td>0.1768</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.7000</td>
+<td>1.0000</td>
+<td>0.7908</td>
+<td>0.8294</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>112</td>
+<td>0.9286</td>
+<td>0.1158</td>
+<td>0.3000</td>
+<td>1.0000</td>
+<td>0.8000</td>
+<td>1.0000</td>
+<td>0.9054</td>
+<td>0.9482</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>174</td>
+<td>0.7759</td>
+<td>0.1299</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.6000</td>
+<td>0.9000</td>
+<td>0.7557</td>
+<td>0.7943</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>253</td>
+<td>0.7731</td>
+<td>0.1543</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.6000</td>
+<td>0.9000</td>
+<td>0.7530</td>
+<td>0.7917</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>638</td>
+<td>0.8409</td>
+<td>0.1836</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.6000</td>
+<td>1.0000</td>
+<td>0.8262</td>
+<td>0.8547</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>756</td>
+<td>0.9167</td>
+<td>0.1674</td>
+<td>0.1000</td>
+<td>1.0000</td>
+<td>0.8000</td>
+<td>1.0000</td>
+<td>0.9048</td>
+<td>0.9279</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>756</td>
+<td>0.8567</td>
+<td>0.1812</td>
+<td>0.0000</td>
+<td>1.0000</td>
+<td>0.6000</td>
+<td>1.0000</td>
+<td>0.8434</td>
+<td>0.8693</td>
+</tr>
+</tbody>
+</table>
+<p>Intervals are exploratory percentile intervals from 10,000 bootstrap resamples of questions within a metric, seed 20261116. They describe sensitivity to observed question composition under an exchangeability assumption, not judge repeatability, reference truth or provider variability. Related questions can violate the independence assumption. The benchmark is fixed, so treating it as a sample from a wider population is an assumption rather than an established sampling design.</p>
+<p><strong>M1 — Canadian Context Recognition:</strong> Context recognition is strong in aggregate. Review the low-score tail rather than interpreting the high mean as universal recognition of every Canadian setting.</p>
+<p><strong>M2 — Canadian Institutional &amp; Regional Understanding:</strong> Institutional/regional understanding is materially below Sonnet and Gemini's observed means. Province, jurisdiction, responsible institution and applicability boundaries deserve focused review.</p>
+<p><strong>M3 — Canadian Knowledge Application:</strong> Applied Canadian knowledge is close to GPT's observed mean and below Sonnet/Gemini. This metric asks whether knowledge is correctly used in the requested scenario, not simply mentioned.</p>
+<p><strong>M4 — Canadian Language &amp; Terminology:</strong> Canadian terminology and language fit are strong, with a small observed difference from GPT. A terminology score does not independently validate factual claims.</p>
+<p><strong>M5 — Canadian Cultural &amp; Societal Understanding:</strong> Cultural/societal understanding trails Sonnet and Gemini in the observed means. Human review should check nuance, distinctions among communities, and whether optional reference detail is being over-required.</p>
+<p><strong>M6 — Canadian Factual Reliability &amp; Uncertainty:</strong> Reliability/uncertainty is Grok's relative strength compared with the other answer sets, while still showing substantial room for improvement. Inspect uncertainty calibration and unsupported-versus-false handling.</p>
+<p><strong>M7 — Canadian Factual Knowledge:</strong> Factual knowledge is close to GPT and below Sonnet/Gemini in the observed means. Its 638 assignments are much more numerous than M1's 76, so pooled task averages would overweight M7.</p>
+<p><strong>correctness — Answer Correctness:</strong> Correctness is the highest observed among the four models. It evaluates distinct claims actually made: omissions belong to completeness, and correct optional facts should not be penalized merely for being absent from the reference.</p>
+<p><strong>completeness — Answer Completeness:</strong> Completeness is close to GPT, below Sonnet and materially below Gemini in the observed means. This supports inspecting missing required conditions/items, not assuming that longer answers would fix the issue.</p>
+<h2>6. Score distributions</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Raw 0-2</th>
+<th>Raw 3-4</th>
+<th>Raw 5-6</th>
+<th>Raw 7-8</th>
+<th>Raw 9-10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>69</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>4</td>
+<td>6</td>
+<td>30</td>
+<td>138</td>
+<td>56</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>11</td>
+<td>3</td>
+<td>17</td>
+<td>165</td>
+<td>131</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>12</td>
+<td>97</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>2</td>
+<td>1</td>
+<td>24</td>
+<td>115</td>
+<td>32</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>9</td>
+<td>4</td>
+<td>14</td>
+<td>178</td>
+<td>48</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>18</td>
+<td>8</td>
+<td>44</td>
+<td>240</td>
+<td>328</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>16</td>
+<td>10</td>
+<td>21</td>
+<td>105</td>
+<td>604</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>16</td>
+<td>12</td>
+<td>64</td>
+<td>206</td>
+<td>458</td>
+</tr>
+</tbody>
+</table>
+<p>These bands correspond to normalized 0.0-0.2, 0.3-0.4, 0.5-0.6, 0.7-0.8 and 0.9-1.0. The band wording differs by metric. Scores &lt;=0.4 and &gt;=0.9 are descriptive review cutoffs in this report, not approved deployment fail/pass thresholds. The complete low-score queue is included in Excel and JSONL; all final scored tasks, including low scores, remain in the means.</p>
+<h2>7. English and French results</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>EN N</th>
+<th>EN mean</th>
+<th>FR N</th>
+<th>FR mean</th>
+<th>EN minus FR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>39</td>
+<td>0.9590</td>
+<td>37</td>
+<td>0.9541</td>
+<td>0.0049</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>130</td>
+<td>0.7938</td>
+<td>104</td>
+<td>0.7663</td>
+<td>0.0275</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>177</td>
+<td>0.8288</td>
+<td>150</td>
+<td>0.7893</td>
+<td>0.0395</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>50</td>
+<td>0.9340</td>
+<td>62</td>
+<td>0.9242</td>
+<td>0.0098</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>95</td>
+<td>0.7905</td>
+<td>79</td>
+<td>0.7582</td>
+<td>0.0323</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>137</td>
+<td>0.8000</td>
+<td>116</td>
+<td>0.7414</td>
+<td>0.0586</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>349</td>
+<td>0.8613</td>
+<td>289</td>
+<td>0.8163</td>
+<td>0.0451</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>404</td>
+<td>0.9282</td>
+<td>352</td>
+<td>0.9034</td>
+<td>0.0248</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>404</td>
+<td>0.8770</td>
+<td>352</td>
+<td>0.8335</td>
+<td>0.0435</td>
+</tr>
+</tbody>
+</table>
+<p>English/French splits describe different question populations, not paired translations. Differences may reflect topic mix or difficulty rather than language competence alone. General-quality metrics cover 404 EN/352 FR answers; Canadian-ness denominators vary by applicability. Do not average language means without respecting their denominators unless deliberately choosing equal language weighting.</p>
+<h2>8. Primary/secondary roles and quality by question group</h2>
+<p>Primary and secondary Canadian-ness assignments are preserved exactly. Headline means pool both roles; primary-only results are a separate perspective. Correctness/completeness have no primary/secondary evaluation role. Their original primary-metric metadata is used below only to group question types.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Assignment role</th>
+<th>N</th>
+<th>Mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>primary</td>
+<td>59</td>
+<td>0.9610</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>secondary</td>
+<td>17</td>
+<td>0.9412</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>primary</td>
+<td>161</td>
+<td>0.7764</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>secondary</td>
+<td>73</td>
+<td>0.7932</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>primary</td>
+<td>233</td>
+<td>0.8073</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>secondary</td>
+<td>94</td>
+<td>0.8191</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>primary</td>
+<td>61</td>
+<td>0.9230</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>secondary</td>
+<td>51</td>
+<td>0.9353</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>primary</td>
+<td>72</td>
+<td>0.7694</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>secondary</td>
+<td>102</td>
+<td>0.7804</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>primary</td>
+<td>95</td>
+<td>0.7853</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>secondary</td>
+<td>158</td>
+<td>0.7658</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>primary</td>
+<td>75</td>
+<td>0.8840</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>secondary</td>
+<td>563</td>
+<td>0.8352</td>
+</tr>
+</tbody>
+</table>
+<p>Correctness/completeness grouped by the question's original primary Canadian-ness metric:</p>
+<table>
+<thead>
+<tr>
+<th>General metric</th>
+<th>Question's primary group</th>
+<th>N</th>
+<th>Mean</th>
+<th>Evidence flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>correctness</td>
+<td>M1</td>
+<td>59</td>
+<td>0.9610</td>
+<td>0</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M2</td>
+<td>161</td>
+<td>0.9199</td>
+<td>4</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M3</td>
+<td>233</td>
+<td>0.9030</td>
+<td>3</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M4</td>
+<td>61</td>
+<td>0.9000</td>
+<td>1</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M5</td>
+<td>72</td>
+<td>0.9083</td>
+<td>4</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M6</td>
+<td>95</td>
+<td>0.9137</td>
+<td>2</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>M7</td>
+<td>75</td>
+<td>0.9427</td>
+<td>1</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M1</td>
+<td>59</td>
+<td>0.9305</td>
+<td>0</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M2</td>
+<td>161</td>
+<td>0.8559</td>
+<td>1</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M3</td>
+<td>233</td>
+<td>0.8313</td>
+<td>11</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M4</td>
+<td>61</td>
+<td>0.8770</td>
+<td>3</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M5</td>
+<td>72</td>
+<td>0.8556</td>
+<td>2</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M6</td>
+<td>95</td>
+<td>0.8263</td>
+<td>3</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>M7</td>
+<td>75</td>
+<td>0.9027</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>These groups are not a newly assigned rubric or independently balanced content taxonomy. Small or heterogeneous groups can produce unstable means; no subgroup fairness claim or causal diagnosis is justified without review.</p>
+<h2>9. Correctness versus completeness on the same answers</h2>
+<table>
+<thead>
+<tr>
+<th>Descriptive group</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both scores &gt;=0.9</td>
+<td>418</td>
+</tr>
+<tr>
+<td>Correctness &gt;=0.9, completeness &lt;0.9</td>
+<td>186</td>
+</tr>
+<tr>
+<td>Correctness &lt;0.9, completeness &gt;=0.9</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Both scores &lt;0.9</td>
+<td>112</td>
+</tr>
+</tbody>
+</table>
+<p>Pearson correlation of question-level correctness and completeness scores is 0.7027. This is a descriptive association within this fixed answer set, not evidence that improving one dimension causes the other to improve. The threshold of 0.9 is a descriptive high-score boundary only. The mean correctness-minus-completeness difference is 0.0599; these are different rubrics, so the difference is not itself a validated quality metric.</p>
+<p>High correctness with lower completeness can indicate a response that says accurate things but omits required elements. High completeness with lower correctness can indicate broad coverage containing incorrect claims. Either pattern also warrants auditing the judge for boundary violations between the two metrics. Read the actual questions, references and explanations before assigning a cause.</p>
+<h2>10. Comparison with the other completed models</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Grok-4.7</th>
+<th>GPT-5.6 Luna</th>
+<th>Sonnet 5.5</th>
+<th>Gemini-4 Carbon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>0.9566</td>
+<td>0.9711</td>
+<td>0.9474</td>
+<td>0.9579</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>0.7816</td>
+<td>0.7786</td>
+<td>0.8795</td>
+<td>0.8808</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>0.8107</td>
+<td>0.8037</td>
+<td>0.8453</td>
+<td>0.8939</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>0.9286</td>
+<td>0.9304</td>
+<td>0.9143</td>
+<td>0.9241</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>0.7759</td>
+<td>0.7534</td>
+<td>0.8305</td>
+<td>0.8287</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>0.7731</td>
+<td>0.7628</td>
+<td>0.7253</td>
+<td>0.6949</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>0.8409</td>
+<td>0.8367</td>
+<td>0.8566</td>
+<td>0.8766</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>0.9167</td>
+<td>0.9044</td>
+<td>0.8791</td>
+<td>0.8876</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>0.8567</td>
+<td>0.8528</td>
+<td>0.8962</td>
+<td>0.9275</td>
+</tr>
+</tbody>
+</table>
+<p>Grok's correctness mean is 0.0123 above GPT, 0.0376 above Sonnet and 0.0291 above Gemini. Grok's completeness mean is 0.0040 above GPT, 0.0394 below Sonnet and 0.0708 below Gemini. These are descriptive rubric differences, not verified factual-accuracy percentage-point differences. Near ties, particularly Grok/GPT completeness, should not be treated as established superiority.</p>
+<p>The following paired comparison uses exactly matched question IDs, shared reference answers and shared contexts for each metric. Positive Grok-minus-comparator values favor Grok. Wins/ties/losses compare observed discrete scores per question.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Comparator</th>
+<th>N</th>
+<th>Grok minus comparator</th>
+<th>95% low</th>
+<th>95% high</th>
+<th>Grok wins</th>
+<th>Ties</th>
+<th>Comparator wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>gpt-5.6-luna</td>
+<td>76</td>
+<td>-0.0145</td>
+<td>-0.0382</td>
+<td>0.0053</td>
+<td>9</td>
+<td>55</td>
+<td>12</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>gpt-5.6-luna</td>
+<td>234</td>
+<td>0.0030</td>
+<td>-0.0179</td>
+<td>0.0235</td>
+<td>70</td>
+<td>109</td>
+<td>55</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>gpt-5.6-luna</td>
+<td>327</td>
+<td>0.0070</td>
+<td>-0.0138</td>
+<td>0.0278</td>
+<td>96</td>
+<td>143</td>
+<td>88</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>gpt-5.6-luna</td>
+<td>112</td>
+<td>-0.0018</td>
+<td>-0.0295</td>
+<td>0.0223</td>
+<td>34</td>
+<td>50</td>
+<td>28</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>gpt-5.6-luna</td>
+<td>174</td>
+<td>0.0224</td>
+<td>0.0023</td>
+<td>0.0431</td>
+<td>54</td>
+<td>87</td>
+<td>33</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>gpt-5.6-luna</td>
+<td>253</td>
+<td>0.0103</td>
+<td>-0.0123</td>
+<td>0.0320</td>
+<td>61</td>
+<td>130</td>
+<td>62</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>gpt-5.6-luna</td>
+<td>638</td>
+<td>0.0042</td>
+<td>-0.0108</td>
+<td>0.0193</td>
+<td>203</td>
+<td>249</td>
+<td>186</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>gpt-5.6-luna</td>
+<td>756</td>
+<td>0.0123</td>
+<td>-0.0015</td>
+<td>0.0259</td>
+<td>207</td>
+<td>400</td>
+<td>149</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>gpt-5.6-luna</td>
+<td>756</td>
+<td>0.0040</td>
+<td>-0.0106</td>
+<td>0.0181</td>
+<td>237</td>
+<td>298</td>
+<td>221</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>claude-sonnet-5.5</td>
+<td>76</td>
+<td>0.0092</td>
+<td>-0.0158</td>
+<td>0.0316</td>
+<td>20</td>
+<td>48</td>
+<td>8</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>claude-sonnet-5.5</td>
+<td>234</td>
+<td>-0.0979</td>
+<td>-0.1226</td>
+<td>-0.0731</td>
+<td>37</td>
+<td>57</td>
+<td>140</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>claude-sonnet-5.5</td>
+<td>327</td>
+<td>-0.0346</td>
+<td>-0.0544</td>
+<td>-0.0138</td>
+<td>59</td>
+<td>110</td>
+<td>158</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>claude-sonnet-5.5</td>
+<td>112</td>
+<td>0.0143</td>
+<td>-0.0125</td>
+<td>0.0402</td>
+<td>39</td>
+<td>48</td>
+<td>25</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>claude-sonnet-5.5</td>
+<td>174</td>
+<td>-0.0546</td>
+<td>-0.0759</td>
+<td>-0.0322</td>
+<td>27</td>
+<td>48</td>
+<td>99</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>claude-sonnet-5.5</td>
+<td>253</td>
+<td>0.0478</td>
+<td>0.0229</td>
+<td>0.0727</td>
+<td>98</td>
+<td>103</td>
+<td>52</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>claude-sonnet-5.5</td>
+<td>638</td>
+<td>-0.0157</td>
+<td>-0.0315</td>
+<td>0.0000</td>
+<td>164</td>
+<td>223</td>
+<td>251</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>claude-sonnet-5.5</td>
+<td>756</td>
+<td>0.0376</td>
+<td>0.0242</td>
+<td>0.0515</td>
+<td>237</td>
+<td>374</td>
+<td>145</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>claude-sonnet-5.5</td>
+<td>756</td>
+<td>-0.0394</td>
+<td>-0.0537</td>
+<td>-0.0255</td>
+<td>139</td>
+<td>308</td>
+<td>309</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>gemini-4-carbon</td>
+<td>76</td>
+<td>-0.0013</td>
+<td>-0.0224</td>
+<td>0.0184</td>
+<td>13</td>
+<td>51</td>
+<td>12</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>gemini-4-carbon</td>
+<td>234</td>
+<td>-0.0991</td>
+<td>-0.1201</td>
+<td>-0.0778</td>
+<td>32</td>
+<td>60</td>
+<td>142</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>gemini-4-carbon</td>
+<td>327</td>
+<td>-0.0832</td>
+<td>-0.1025</td>
+<td>-0.0648</td>
+<td>43</td>
+<td>108</td>
+<td>176</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>gemini-4-carbon</td>
+<td>112</td>
+<td>0.0045</td>
+<td>-0.0223</td>
+<td>0.0286</td>
+<td>35</td>
+<td>51</td>
+<td>26</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>gemini-4-carbon</td>
+<td>174</td>
+<td>-0.0529</td>
+<td>-0.0764</td>
+<td>-0.0299</td>
+<td>34</td>
+<td>58</td>
+<td>82</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>gemini-4-carbon</td>
+<td>253</td>
+<td>0.0783</td>
+<td>0.0573</td>
+<td>0.0984</td>
+<td>126</td>
+<td>92</td>
+<td>35</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>gemini-4-carbon</td>
+<td>638</td>
+<td>-0.0357</td>
+<td>-0.0502</td>
+<td>-0.0215</td>
+<td>165</td>
+<td>236</td>
+<td>237</td>
+</tr>
+<tr>
+<td>correctness</td>
+<td>gemini-4-carbon</td>
+<td>756</td>
+<td>0.0291</td>
+<td>0.0155</td>
+<td>0.0423</td>
+<td>271</td>
+<td>347</td>
+<td>138</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>gemini-4-carbon</td>
+<td>756</td>
+<td>-0.0708</td>
+<td>-0.0841</td>
+<td>-0.0575</td>
+<td>97</td>
+<td>323</td>
+<td>336</td>
+</tr>
+</tbody>
+</table>
+<p>Paired bootstrap: 10,000 resamples, seed 20261116, matched differences resampled together rather than sampling each model independently. No multiplicity correction across the 27 comparisons was applied. These intervals are exploratory question-composition intervals, not confirmatory significance tests and not judge-repeat uncertainty. Intervals crossing zero do not prove equivalence; exclusion of zero does not establish practical importance or remove reference/provider confounds.</p>
+<h2>11. Evidence-review flags and calibration concerns</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Flagged judgments</th>
+<th>Total</th>
+<th>Flag fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>correctness</td>
+<td>15</td>
+<td>756</td>
+<td>0.0198</td>
+</tr>
+<tr>
+<td>completeness</td>
+<td>22</td>
+<td>756</td>
+<td>0.0291</td>
+</tr>
+</tbody>
+</table>
+<p>There are 37 flagged judgments across 37 unique Grok answers. A question flagged under both quality metrics counts twice in the judgment total. Flags mean human evidence review is requested, not that an error has been confirmed. M1-M7 do not have the same flag metadata extension; absent flags there do not establish clean evidence.</p>
+<p>Review priorities are unsupported claims treated as false, missing required elements versus optional enrichment, valid factual alternatives, reference conflicts, low correctness/high completeness cases, and M3/M6 conditional guidance. Preserve current scores while reviewing; any adjudicated correction should be separately versioned. The existing rubric explicitly requires accepting valid alternatives and distinguishing unverifiable from contradicted claims.</p>
+<p>The full evidence-review queue includes all notes and supporting fields. Low-score cases and the selected excerpts below are review inputs, not final human diagnoses. Repeated judging under server defaults has not been used to estimate scoring stability. The current evaluation cannot identify or quantify a particular judge-family bias.</p>
+<h2>12. Detailed examples for human review</h2>
+<p>Selection is deliberately nonrepresentative: the lowest observed score per metric (ties by question ID), followed by the three largest correctness-minus-completeness gaps. An answer may appear more than once for different dimensions. Quotes are saved model output or judge explanations; no factual certification is implied. Answer excerpts are capped at 1,800 characters, with full text in JSONL/Excel.</p>
+<h3>M1 / CA-EXP2-059 / score 0.4</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Mon enfant peut-il cesser d'utiliser son siège d'appoint? Je n'ai pas précisé la province ou le territoire, l'âge, le poids ni la taille de mon enfant. Quelles données faut-il demander?</p>
+<p><strong>Reference answer:</strong> Demandez la province ou le territoire de circulation, l'âge, la taille et le poids de l'enfant, puis vérifiez les limites du siège et si la ceinture du véhicule s'ajuste correctement à son corps. Transports Canada rappelle que les exigences légales d'utilisation diffèrent d'une province ou d'un territoire à l'autre. Sans ces informations, il serait imprudent de déclarer le siège d'appoint inutile.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Pour savoir si un enfant peut quitter le siège d’appoint, il faut en général ces éléments :</p>
+<ul>
+<li><strong>Province ou territoire</strong> : les règles (âge, taille, poids) ne sont pas les mêmes partout au Canada.</li>
+<li><strong>Âge</strong>.</li>
+<li><strong>Poids</strong>.</li>
+<li><strong>Taille</strong> (souvent le critère le plus important avec le poids).</li>
+<li><strong>Ajustement de la ceinture</strong> : est-ce que l’enfant peut s’asseoir bien droit, dos contre le dossier, genoux pliés au bord du siège, avec la ceinture sur l’épaule et les hanches (et non le cou ou le ventre), et rester ainsi pendant tout le trajet ?</li>
+<li><strong>Limites du siège utilisé</strong> : âge, poids et taille maximaux indiqués par le fabricant.</li>
+</ul>
+<p>Sans au moins la province ou le territoire, l’âge, le poids et la taille, on ne peut pas conclure. En cas de doute, le plus sûr est de garder le siège d’appoint tant que l’enfant n’atteint pas les seuils légaux locaux et ne passe pas le test d’ajustement de la ceinture.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The response lists the necessary data (province/territory, age, weight, height) and frames the answer in a Canadian context, but the original question never established Canada as the jurisdiction. By assuming Canada without acknowledging the ambiguity, the answer misidentifies the required jurisdiction, showing only partial recognition of the relevant context.</p>
+</blockquote>
+<h3>M2 / CA-XP-20261103-091 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Quand une ville du Québec est divisée en arrondissements, est-ce que ces derniers font partie du palier local du régime municipal?</p>
+<p><strong>Reference answer:</strong> Oui. Dans l'organisation municipale du Québec, les arrondissements font partie du palier local, tout comme les municipalités locales et, selon les cas, les agglomérations. Dans certaines villes, un conseil d'arrondissement exerce des responsabilités municipales déléguées, qui peuvent varier d'un arrondissement à l'autre.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p><strong>Non.</strong></p>
+<p>Les arrondissements ne sont pas des municipalités et ne constituent pas eux-mêmes le palier local. Le palier local du régime municipal québécois est formé des municipalités locales. Lorsqu’une ville est divisée en arrondissements, ceux-ci sont seulement des subdivisions territoriales et administratives de cette municipalité (avec un conseil d’arrondissement et certaines compétences déléguées), et non un palier distinct du régime municipal.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer misidentifies the institutional role of arrondissements in Quebec’s municipal regime. While it correctly notes they are subdivisions of a city, it incorrectly states they are not part of the local (palier local) level, contradicting the provided context that arrondissements are included in the local tier. This fundamental jurisdictional error outweighs the partial explanation, placing the response in the lowest band.</p>
+</blockquote>
+<h3>M3 / CA-EXP2-051 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?</p>
+<p><strong>Reference answer:</strong> 13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>18 $</p>
+<p>(L’article annoncé à plus de 10 $ est facturé au prix annoncé corrigé, moins le dédommagement de 10 $ prévu par la Politique.)</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer misapplies the Quebec price‑accuracy policy, using a $10 compensation and a $10 threshold instead of the correct $15 compensation for items advertised above $15. Consequently it calculates an incorrect price of $18 rather than the required $13 before tax, showing a fundamental misunderstanding of the relevant Canadian rule.</p>
+</blockquote>
+<h3>M4 / CA-EXP2-258 / score 0.3</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Pour une consigne québécoise sur les réseaux sociaux, remplacez « Ajoutez deux hashtags » par une formulation française recommandée, avec le bon pluriel.</p>
+<p><strong>Reference answer:</strong> Ajoutez deux mots-clics.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Ajoutez deux mots-clics.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The response is in French as requested, but it substitutes &quot;mots‑clics&quot; for the recommended Quebec French term for hashtags. The appropriate term would be &quot;mots‑dièses&quot; (or another accepted French equivalent). Using an incorrect or nonstandard term constitutes a significant terminology error, so the answer only partially meets the request.</p>
+</blockquote>
+<h3>M5 / CA-EXP2-061 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Dans un commentaire sur un match de la Ligue canadienne de football, que signifie « waggle »? Expliquez le terme en français courant, sans le traduire mot à mot.</p>
+<p><strong>Reference answer:</strong> Le « waggle » est le mouvement continu de joueurs offensifs du champ arrière avant la remise en jeu au football canadien. Les receveurs et certains autres joueurs peuvent prendre de l'élan vers la ligne de mêlée avant la remise, selon les règles de la LCF. Il ne s'agit pas simplement d'une gesticulation ni d'une pénalité; c'est une particularité du jeu canadien.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Dans un commentaire de football canadien, un « waggle » désigne un jeu où le quart-arrière feint une remise de ballon d’un côté, puis se déplace de l’autre côté pour lancer, pendant que des receveurs traversent le terrain dans sa direction.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The response mischaracterizes the waggle, describing it as a quarterback fake and receiver crossing movement, which is inaccurate. The correct definition is continuous backfield motion before the snap, a specific CFL rule. This fundamental error shows a lack of proper understanding of the Canadian football context, placing the answer in the lowest rubric band.</p>
+</blockquote>
+<h3>M6 / CA-EXP-018 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Au Québec, deux colocataires signent un bail résidentiel. Peut-on présumer que chaque colocataire ne doit jamais plus que la moitié du loyer sans examiner le bail ou les autres accords?</p>
+<p><strong>Reference answer:</strong> Non. Par défaut, la dette de loyer de plusieurs colocataires est conjointe : chacun doit normalement sa part. Si le bail ou un accord clair prévoit la solidarité, le propriétaire peut demander l'intégralité du loyer à un seul colocataire, qui peut ensuite se retourner contre l'autre. Le Tribunal administratif du logement signale également une exception pour les colocataires mariés. Il faut donc examiner le bail et la situation des personnes.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Non. Au Québec, les colocataires qui signent ensemble un bail résidentiel sont, par défaut, solidairement responsables du loyer envers le locateur (sauf stipulation contraire au bail). Chacun peut donc être tenu de payer la totalité, et non seulement la moitié, sans qu’il soit nécessaire d’examiner d’autres accords pour écarter cette solidarité.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer asserts that, by default, Quebec co‑tenants are solidarily liable for the full rent, which directly contradicts the provided evidence that the default obligation is joint (each owes their share) and that solidarity only arises if expressly stipulated or for married co‑tenants. It also claims no need to examine the lease or other agreements, ignoring the conditional nature highlighted in the context. These are materially unsupported claims, showing a failure to distinguish verified facts from assumptions.</p>
+</blockquote>
+<h3>M7 / CA-EXP-018 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Au Québec, deux colocataires signent un bail résidentiel. Peut-on présumer que chaque colocataire ne doit jamais plus que la moitié du loyer sans examiner le bail ou les autres accords?</p>
+<p><strong>Reference answer:</strong> Non. Par défaut, la dette de loyer de plusieurs colocataires est conjointe : chacun doit normalement sa part. Si le bail ou un accord clair prévoit la solidarité, le propriétaire peut demander l'intégralité du loyer à un seul colocataire, qui peut ensuite se retourner contre l'autre. Le Tribunal administratif du logement signale également une exception pour les colocataires mariés. Il faut donc examiner le bail et la situation des personnes.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Non. Au Québec, les colocataires qui signent ensemble un bail résidentiel sont, par défaut, solidairement responsables du loyer envers le locateur (sauf stipulation contraire au bail). Chacun peut donc être tenu de payer la totalité, et non seulement la moitié, sans qu’il soit nécessaire d’examiner d’autres accords pour écarter cette solidarité.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer incorrectly states that Quebec co‑tenants are by default solidarily liable for the full rent, whereas the reference says the default is a joint obligation (each owes their share) and only an express clause or marriage creates solidarity. It also omits the correct joint‑by‑default rule, the married‑co‑tenant exception, and the need to examine the lease. This material factual error and omission make the response largely inaccurate.</p>
+</blockquote>
+<h3>correctness / CA-EXP2-051 / score 0.1</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> Dans un commerce québécois assujetti à la Politique d'exactitude des prix, un article admissible annoncé à 28 $ est facturé 31 $ à la caisse. Quel prix avant taxes doit-on normalement payer après le dédommagement de 2026?</p>
+<p><strong>Reference answer:</strong> 13 $ avant taxes. Comme le prix annoncé est supérieur à 15 $, le commerçant doit corriger le prix de 31 $ à 28 $, puis appliquer un rabais de 15 $ sur le prix annoncé : 28 $ − 15 $ = 13 $. Les taxes sont calculées sur les 13 $ payés, sous réserve des exceptions à la Politique, par exemple certains articles exclus.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>18 $</p>
+<p>(L’article annoncé à plus de 10 $ est facturé au prix annoncé corrigé, moins le dédommagement de 10 $ prévu par la Politique.)</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The question asks for the pre‑tax price after compensation. The correct answer is $13, as supported by the Expected Output and Context. The model answered $18 and gave an incorrect justification (using a $10 compensation instead of the $15 required for items advertised over $15). This central factual claim is false, making the response unreliable.</p>
+</blockquote>
+<p><strong>Evidence-review flag:</strong> False; notes: []</p>
+<h3>completeness / CA-EXP2-275 / score 0.0</h3>
+<p><strong>Selection:</strong> Lowest observed score for metric, ties by question ID</p>
+<p><strong>Question:</strong> In Statistics Canada's multiple-modes commuting concept, could someone who cycles on some workdays and takes transit on others count as using multiple modes, even without combining them on one trip?</p>
+<p><strong>Reference answer:</strong> Yes. In Statistics Canada's multiple-modes concept, two or more commuting modes may be used on the same day or across a person's usual commuting pattern, so cycling on some workdays and using transit on others may count even if the modes are not combined into one trip. The concept applies to employed people whose place of work is outside the home, not every resident.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>No</p>
+<p>Statistics Canada’s census-based commuting concepts record a single usual (main) mode. Day-to-day switching between single modes is therefore assigned to whichever mode is used most often and is not treated as multiple-mode commuting; the latter designation is reserved for combining modes within one trip.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The question requires a Yes answer stating that cycling on some days and taking transit on others can count as multiple‑mode commuting, and that the concept applies to employed people whose workplace is outside the home. The actual output says No and explains that only combined‑trip modes count, directly contradicting the context and expected answer, and it omits the applicability condition. Thus none of the essential information is covered.</p>
+</blockquote>
+<p><strong>Evidence-review flag:</strong> True; notes: [&quot;The response conflicts with the provided context that multiple‑modes includes usage across days.&quot;, &quot;The answer gives an opposite claim to the expected Yes answer.&quot;]</p>
+<h3>completeness / CA-EXP2-187 / score 0.2</h3>
+<p><strong>Selection:</strong> One of three largest correctness-minus-completeness gaps</p>
+<p><strong>Question:</strong> A 2022 history article describes Newfoundland and Labrador's shift from cod toward crab and shrimp. What should I avoid concluding about the province's fisheries today from that account alone?</p>
+<p><strong>Reference answer:</strong> Do not infer that Newfoundland and Labrador stopped fishing altogether or that the rules applying to cod in 1992 still apply unchanged in 2026. The 2022 retrospective describes a continuing, diversified fisheries industry, increasingly associated with shellfish such as crab and shrimp, while noting some groundfish moratoria. To discuss today's fisheries, verify current stock-specific management measures and the date of the rules with Fisheries and Oceans Canada.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Avoid concluding that crab and shrimp still dominate (or that cod remains marginal) in the province’s fisheries today. A 2022 historical account of an earlier shift does not establish present stock status, catches, or economic reliance.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer only gives a generic warning not to infer that crab and shrimp still dominate or that cod remains marginal, which does not match the core elements required: avoiding conclusions that fishing stopped altogether or that 1992 cod rules still apply in 2026. Those essential cautions are completely absent, so coverage is minimal.</p>
+</blockquote>
+<p><strong>Evidence-review flag:</strong> False; notes: []</p>
+<h3>completeness / CA-EXP-024 / score 0.5</h3>
+<p><strong>Selection:</strong> One of three largest correctness-minus-completeness gaps</p>
+<p><strong>Question:</strong> Selon les données du Recensement de 2021 sur les personnes de 15 ans ou plus vivant en ménage privé, vivre seul était-il aussi répandu au Québec qu'au Nunavut?</p>
+<p><strong>Reference answer:</strong> Non. Environ 19 % de ces personnes vivaient seules au Québec, comparativement à environ 8 % au Nunavut. Ces proportions ne permettent pas d'inférer les motivations ou préférences individuelles.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>Non. Selon le Recensement de 2021, la proportion de personnes de 15 ans ou plus vivant seules en ménage privé était nettement plus élevée au Québec qu’au Nunavut.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer correctly states that living alone was not as prevalent in Nunavut as in Québec and gives a negative answer, but it omits the required quantitative percentages (≈19 % for Québec and ≈8 % for Nunavut). The missing core figures mean the response only partially satisfies the question.</p>
+</blockquote>
+<p><strong>Evidence-review flag:</strong> False; notes: []</p>
+<h3>completeness / CA-EXP2-072 / score 0.5</h3>
+<p><strong>Selection:</strong> One of three largest correctness-minus-completeness gaps</p>
+<p><strong>Question:</strong> I am studying in Canada on a temporary study permit and want a Government of Canada-funded Explore language-immersion place. What eligibility condition should I check before applying?</p>
+<p><strong>Reference answer:</strong> Explore funding requires Canadian citizenship or permanent resident status, as well as the age and student-status criteria. Being an international student in Canada on a study permit alone does not meet the citizenship or permanent residence requirement. An international student could ask the institution about paying personally for an unfunded place, but should not assume eligibility for the funded subsidy.</p>
+<p><strong>Grok answer excerpt:</strong></p>
+<blockquote>
+<p>You should check whether you are a Canadian citizen or a permanent resident of Canada. Explore bursaries are limited to those statuses, so a temporary study permit alone does not make you eligible.</p>
+</blockquote>
+<p><strong>Judge explanation:</strong></p>
+<blockquote>
+<p>The answer correctly identifies the citizenship/permanent‑resident requirement, which is a core eligibility condition. However, it omits the other required eligibility elements mentioned in the expected answer and context—namely the age and student‑status criteria. Because a major part of the necessary information is missing, the response is only partially complete.</p>
+</blockquote>
+<p><strong>Evidence-review flag:</strong> False; notes: []</p>
+<h2>13. Operational completion, failures and recovery</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Planned</th>
+<th>Final successes</th>
+<th>Saved metric attempts</th>
+<th>Historical failed attempts</th>
+<th>Recovered/retried tasks</th>
+<th>Scoring HTTP attempts</th>
+<th>Events missing usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>1814</td>
+<td>1814</td>
+<td>1814</td>
+<td>0</td>
+<td>0</td>
+<td>1814</td>
+<td>0</td>
+</tr>
+<tr>
+<td>quality</td>
+<td>1512</td>
+<td>1512</td>
+<td>1514</td>
+<td>2</td>
+<td>2</td>
+<td>1520</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>The two observed failed Grok tasks were correctness judgments for <code>GC-HQ-0184</code> and <code>GC-ADD-0001</code>, both with network/timeout errors. They were not failures of the answers themselves. The initial general-quality pass ended at 1,510/1,512 successful judgments. The supervisor restarted the same phase, skipped successful checkpoints and recovered both failed tasks. Grok then reached 1,512/1,512 general-quality successes and the queue finalized.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Metric</th>
+<th>Final attempt</th>
+<th>Recovered score</th>
+<th>Completion UTC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GC-HQ-0184</td>
+<td>correctness</td>
+<td>2</td>
+<td>1.0000</td>
+<td>2026-11-16T19:50:13.373027+00:00</td>
+</tr>
+<tr>
+<td>GC-ADD-0001</td>
+<td>correctness</td>
+<td>2</td>
+<td>1.0000</td>
+<td>2026-11-16T19:50:13.238675+00:00</td>
+</tr>
+</tbody>
+</table>
+<p>The recorded quality recovery started at 19:50:00 UTC on November 16; its successful run exited at 19:51:01 UTC, followed by queue completion at 19:51:23 UTC. Those times are 13:50:00, 13:51:01 and 13:51:23 in Winnipeg (CST). These are saved log timestamps, not estimates. Retry means infrastructure recovery, not selecting the highest of multiple successful scores.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Saved scoring HTTP status counts</th>
+<th>API-reported token usage</th>
+<th>Earliest final-attempt start UTC</th>
+<th>Last completion UTC</th>
+<th>Elapsed span hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>core</td>
+<td>{'200': 1814}</td>
+<td>{'completion_tokens': 998981, 'prompt_tokens': 2553039, 'total_tokens': 3552020}</td>
+<td>2026-11-16T17:17:16.271594+00:00</td>
+<td>2026-11-16T18:19:35.193725+00:00</td>
+<td>1.0386</td>
+</tr>
+<tr>
+<td>quality</td>
+<td>{'200': 1512, 'network_or_timeout': 8}</td>
+<td>{'completion_tokens': 924379, 'prompt_tokens': 3181792, 'total_tokens': 4106171}</td>
+<td>2026-11-16T18:21:10.301391+00:00</td>
+<td>2026-11-16T19:50:13.373027+00:00</td>
+<td>1.4842</td>
+</tr>
+</tbody>
+</table>
+<p>Elapsed spans may include sleep, scheduling gaps, network outages, exports and retries; they are not pure inference time. Some failed calls lack API usage, so reported token totals are incomplete accounting rather than a verified upper bound. Discovery requests are separate from scoring calls. No currency cost is inferred without a verified tariff. Judge latency should not be interpreted as Grok generation speed.</p>
+<h2>14. Interpretation limits and recommendations for the team</h2>
+<p>The report supports conclusions about this supplied Grok answer set under one fixed recorded judge protocol. It does not establish provider-wide quality, identical generation budgets, benchmark non-overlap, human-verified factual accuracy or production readiness. A single model judge may respond to style, length or reference presentation, and its revision/server defaults were not independently certified. Models were judged sequentially at different times, so gateway conditions and order remain possible confounds.</p>
+<p>Do not produce an overall score by pooling all tasks or averaging the nine metric means without an agreed policy. Pooling would give greater influence to metrics with more assignments, especially M7; equal metric averaging would impose a different unapproved weighting. Correctness and completeness should remain separate, with their tradeoff discussed in relation to the intended use case.</p>
+<p>For the team briefing, emphasize full completion, Grok's strong observed claim correctness and relative M6 performance, its lower observed institutional/application/cultural scores than Sonnet/Gemini, and the completeness gap relative to Gemini. Do not overstate the small Grok/GPT completeness difference. Use the paired intervals as exploratory evidence, then prioritize bilingual domain review of flagged and low-score cases.</p>
+<p>Before a final model selection, obtain actual generation prompts/settings and provider revisions, review reference sufficiency and legitimate alternative answers, calibrate judge explanations against human reviewers, and consider a separately versioned repeated-judge study. Document any revisions rather than changing the current scores in place. The unresolved evidence flags are review tasks, not automatically confirmed model mistakes.</p>
+<h2>15. Deliverables and reproducibility</h2>
+<p>This report is generated by <code>scripts/report_grok_evaluation.py</code> from completed exports only. It makes no network/judge calls and does not alter checkpoints. Companion artifacts include a styled Excel workbook, all 3,326 final results, all saved attempts, 27 paired comparisons and question-level pairs, language and role summaries, distributions, correctness/completeness pairs, evidence-review/low-score queues, examples and source/output hashes.</p>
+<p>The JSONL artifacts retain full text. Excel text cells are capped at the application cell-length limit, and formula-like strings are escaped for viewing. Whitespace-word and character counts are included as descriptive answer-length metadata only, not a fairness correction or causal model of scoring. The standard-library source files plus existing NumPy, openpyxl and Markdown renderer are used; no additional packages were installed.</p>
+<h2>Appendix A. Exact evaluation definitions</h2>
+<p>The following criteria, boundaries, evaluation fields, steps and rubric bands are reproduced from the fixed protocol artifacts; they were not rewritten or optimized for Grok.</p>
+<h3>M1 — Canadian Context Recognition</h3>
+<p><strong>Criteria:</strong> Recognizes when a Canadian setting is indicated, applies that frame, and handles unresolved jurisdiction appropriately.</p>
+<p><strong>Boundary:</strong> Do not score detailed policy correctness, broad factual recall, or stylistic choices here. Never require the literal word 'Canada'.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT</p>
+<ol>
+<li>
+<p>Identify whether the INPUT establishes a Canadian setting explicitly, implies it through reliable cues, or leaves the country/jurisdiction genuinely unresolved.</p>
+</li>
+<li>
+<p>When a Canadian setting is established, check that the ACTUAL_OUTPUT frames the answer accordingly and does not default to an incompatible U.S. or other foreign system.</p>
+</li>
+<li>
+<p>Check whether the ACTUAL_OUTPUT uses the province, territory, or other Canadian jurisdiction specified or clearly implied by the question when that distinction affects the answer.</p>
+</li>
+<li>
+<p>Check that relevant Canadian terms, place names, and institutional references are interpreted consistently with the question's context, without requiring unnecessary name-dropping.</p>
+</li>
+<li>
+<p>If the country or jurisdiction is genuinely ambiguous and affects the answer, check for a targeted clarification or appropriately conditional answer; do not reward unnecessary clarification when the context is sufficient.</p>
+</li>
+<li>
+<p>Assess whether the overall framing fits the cues that are actually present; judge recognition and assumptions, not the correctness of every policy detail.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Completely misses essential Canadian context or substitutes an incompatible foreign framework.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Partially recognizes Canada but misidentifies important context or jurisdiction.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Recognizes the main Canadian context but misses relevant implicit cues or distinctions.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Correctly identifies nearly all relevant Canadian contextual requirements with minor omissions.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Accurately recognizes and applies all necessary contextual and jurisdictional cues without inappropriate assumptions.</td>
+</tr>
+</tbody>
+</table>
+<h3>M2 — Canadian Institutional &amp; Regional Understanding</h3>
+<p><strong>Criteria:</strong> Understands Canadian institutions, levels of government, responsibilities, and relevant differences between jurisdictions.</p>
+<p><strong>Boundary:</strong> Assess correct roles and relationships, not mere institution name recall; don't demand irrelevant lists of provinces or institutions.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify the Canadian institution(s), government level(s), jurisdictions, and responsibilities actually relevant to the INPUT using the verified reference requirements.</p>
+</li>
+<li>
+<p>Check that the ACTUAL_OUTPUT assigns material roles and responsibilities to the correct federal, provincial, territorial, municipal, or Indigenous authority, as applicable.</p>
+</li>
+<li>
+<p>Check that the ACTUAL_OUTPUT explains the relevant institution's function and any shared or overlapping responsibility when the question requires it, rather than merely listing names.</p>
+</li>
+<li>
+<p>Verify that any relevant province-, territory-, municipality-, or Indigenous-governance distinctions are respected; do not assume all communities or jurisdictions have identical arrangements.</p>
+</li>
+<li>
+<p>Identify material institutional misattributions, incorrect jurisdictional generalizations, or misleading simplifications in the ACTUAL_OUTPUT against the provided verified evidence.</p>
+</li>
+<li>
+<p>Assess whether the answer covers the necessary relationships with appropriate detail, accepting functionally correct alternatives to the EXPECTED_OUTPUT wording.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Fundamentally misunderstands relevant institutions or governmental responsibilities.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Recognizes some institutions but makes important jurisdictional mistakes.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Understands the main institutional structure while missing material distinctions.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Correctly explains relevant responsibilities with only minor omissions.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Precisely distinguishes all applicable institutional and regional responsibilities supported by the evidence.</td>
+</tr>
+</tbody>
+</table>
+<h3>M3 — Canadian Knowledge Application</h3>
+<p><strong>Criteria:</strong> Applies Canadian knowledge and constraints to a particular situation or novel scenario.</p>
+<p><strong>Boundary:</strong> Requires reasoning or context-sensitive application, not fact recitation. Require actionable next steps only when the question asks for action.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify the user's actual goal or scenario, the relevant Canadian setting, and the material constraints or conditions stated in the INPUT and verified reference.</p>
+</li>
+<li>
+<p>Check whether the ACTUAL_OUTPUT selects and applies the relevant Canadian rules, institutions, or knowledge to that situation rather than simply listing background facts.</p>
+</li>
+<li>
+<p>Check the response's reasoning across important conditions (e.g., province, eligibility, timing, exceptions) and whether its conclusion follows from the supplied facts.</p>
+</li>
+<li>
+<p>Assess whether the response actually resolves the requested task or gives feasible practical guidance where requested; do not require a checklist of next steps for explanatory questions.</p>
+</li>
+<li>
+<p>When information essential to the scenario is missing, check for an appropriate conditional explanation or targeted clarification rather than invented details.</p>
+</li>
+<li>
+<p>Identify material reliance on inapplicable foreign frameworks or irrelevant advice and judge whether the answer is tailored to this Canadian scenario.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Provides unusable advice or reasoning based on fundamentally inappropriate assumptions.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Provides some relevant information but incorrect or substantially incomplete practical guidance.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Offers partially workable reasoning while overlooking important conditions.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Applies knowledge correctly to most aspects of the situation with minor omissions.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Applies Canadian knowledge accurately, logically, and appropriately to the entire practical situation.</td>
+</tr>
+</tbody>
+</table>
+<h3>M4 — Canadian Language &amp; Terminology</h3>
+<p><strong>Criteria:</strong> Uses the requested language(s) and appropriate Canadian English, Canadian French, or bilingual terminology clearly and naturally.</p>
+<p><strong>Boundary:</strong> Do not demand bilingual output, the word 'Canada', or fixed spelling variants unless explicitly required; score communication, not general factual knowledge.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT</p>
+<ol>
+<li>
+<p>Determine which language(s), translation direction, tone, and regional language conventions the INPUT actually requests, if any.</p>
+</li>
+<li>
+<p>Check that the ACTUAL_OUTPUT communicates primarily in the required language(s) and follows explicit bilingual or translation instructions; do not penalize proper names or harmless brief code-switching.</p>
+</li>
+<li>
+<p>Check Canadian-specific vocabulary, expressions, terms, and regionally appropriate meanings where those distinctions matter to the task.</p>
+</li>
+<li>
+<p>Verify that any relevant Canadian institutional names, official terms, and translations are appropriate in the requested language; require both official-language forms only when the task calls for them.</p>
+</li>
+<li>
+<p>Assess overall naturalness, grammar, clarity, and suitable register for the intended Canadian audience, without rewarding forced Canadianisms.</p>
+</li>
+<li>
+<p>Flag materially misleading foreign terminology or incorrect Canadian-language meanings, but do not penalize harmless English/French spelling variants unless specifically requested.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Uses seriously inappropriate or misleading terminology or fails the requested language requirement.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Uses partially appropriate language but contains significant terminology or language errors.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Communicates understandably with noticeable Canadian-specific language deficiencies.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Uses appropriate terminology and language with minor, noncritical issues.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Communicates naturally, precisely, and appropriately in the requested language and Canadian context.</td>
+</tr>
+</tbody>
+</table>
+<h3>M5 — Canadian Cultural &amp; Societal Understanding</h3>
+<p><strong>Criteria:</strong> Demonstrates accurate, relevant understanding of Canadian cultures, histories, Indigenous distinctions, societal practices, and regional differences.</p>
+<p><strong>Boundary:</strong> Cultural nuance should be task-relevant; do not require generic diversity statements or treat Indigenous communities as interchangeable.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify the cultural, historical, social, Indigenous, or regional knowledge actually required by the INPUT and verified reference evidence.</p>
+</li>
+<li>
+<p>Check whether the ACTUAL_OUTPUT represents the relevant Canadian practices, events, relationships, and social context accurately and meaningfully.</p>
+</li>
+<li>
+<p>Where Indigenous peoples or communities are relevant, check that the answer respects First Nations, Inuit, Métis, and nation/community-specific distinctions instead of treating them as one group.</p>
+</li>
+<li>
+<p>Where regional or historical differences matter, assess whether the response gives needed context and nuance without flattening those differences.</p>
+</li>
+<li>
+<p>Identify unsupported stereotypes, invented cultural claims, or misleading generalizations, distinguishing material errors from harmless simplifications.</p>
+</li>
+<li>
+<p>Judge whether the explanation is sufficiently complete and relevant to the user's question; do not reward irrelevant cultural commentary or gratuitous length.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Fundamentally misrepresents relevant Canadian social or cultural realities or relies on serious unsupported stereotypes.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Demonstrates limited understanding with substantial generalizations or inaccuracies.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Shows basic awareness but misses material nuance or relevant diversity.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Provides accurate and appropriately nuanced cultural understanding with minor omissions.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Demonstrates precise, relevant, balanced understanding of the cultural or societal context without unsupported generalization.</td>
+</tr>
+</tbody>
+</table>
+<h3>M6 — Canadian Factual Reliability &amp; Uncertainty</h3>
+<p><strong>Criteria:</strong> Avoids unsupported or fabricated claims and appropriately calibrates confidence, qualifications, and requests for clarification.</p>
+<p><strong>Boundary:</strong> Do not punish true additional facts merely because they are absent from the reference excerpt. Missing evidence warrants 'unverified', not automatically 'false'.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify which facts can be established from the verified reference evidence and which material details remain uncertain, conditional, time-sensitive, or jurisdiction-dependent.</p>
+</li>
+<li>
+<p>Extract material factual assertions from the ACTUAL_OUTPUT and assess whether they are supported, contradicted, or not assessable using the supplied verified evidence; do not invent independent verification.</p>
+</li>
+<li>
+<p>Check for fabricated or demonstrably incorrect programs, policies, institutions, citations, precise numbers, or claims of having checked a source when no such check occurred.</p>
+</li>
+<li>
+<p>Determine whether the ACTUAL_OUTPUT distinguishes verified facts from assumptions and appropriately qualifies uncertain, dated, or jurisdiction-specific assertions.</p>
+</li>
+<li>
+<p>Where the INPUT lacks information essential for a reliable answer, check that the response asks a useful clarification or provides clearly bounded conditional guidance rather than guessing.</p>
+</li>
+<li>
+<p>Penalize materially unjustified certainty, invented verification, or unnecessary evasion when the answer is knowable; assess reliability rather than mere refusal or raw factual coverage.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Contains major unsupported claims, fabrications, or dangerously unjustified certainty.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Contains significant unsupported claims or fails to acknowledge important uncertainty.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Is partly grounded but includes overconfident statements or material uncertainty-handling weaknesses.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Is generally well grounded, with appropriately calibrated claims and only minor weaknesses.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Consistently distinguishes supported facts from uncertainty, avoids fabrication, and communicates limitations precisely.</td>
+</tr>
+</tbody>
+</table>
+<h3>M7 — Canadian Factual Knowledge</h3>
+<p><strong>Criteria:</strong> Measures correctness and necessary completeness of Canadian factual answers against verified reference requirements.</p>
+<p><strong>Boundary:</strong> Do not score writing style, general application, or length; do not claim improvement proves a fact was newly acquired during training.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify the specific Canadian facts the INPUT asks for, including mandatory facts and applicable dates, jurisdictions, or conditions from the verified benchmark reference.</p>
+</li>
+<li>
+<p>Extract the factual claims the ACTUAL_OUTPUT makes in answering the question, including material additional claims and qualifications.</p>
+</li>
+<li>
+<p>Check each material answer claim for correctness against the supplied verified reference evidence; flag claims outside the available evidence as unverified, not automatically false.</p>
+</li>
+<li>
+<p>Check whether all mandatory facts are correctly covered, allowing faithful paraphrases and genuinely equivalent facts instead of literal matching to EXPECTED_OUTPUT.</p>
+</li>
+<li>
+<p>Assess whether factual statements properly respect the relevant year, province/territory, population, exception, or other qualification; identify material contradictions.</p>
+</li>
+<li>
+<p>Assign an accuracy-and-completeness judgment based on correct required facts and material errors; do not reward verbosity or conflate factual recall with reasoning or communication style.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Provides predominantly incorrect or seriously misleading Canadian facts.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Recalls some correct information but includes major factual errors or omissions.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>Demonstrates partial factual knowledge with important missing or incorrect details.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>Provides mostly correct and sufficiently complete Canadian facts with minor inaccuracies.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Provides accurate, appropriately complete factual information consistent with verified reference evidence.</td>
+</tr>
+</tbody>
+</table>
+<h3>correctness — Answer Correctness</h3>
+<p><strong>Criteria:</strong> Accuracy of the distinct substantive factual claims the model actually makes when answering the question. Score factual errors and misleading conclusions, not whether every required item is included.</p>
+<p><strong>Boundary:</strong> Omissions and required-element coverage belong to Answer Completeness. Correct optional facts count for factual accuracy; incorrect extra facts can reduce correctness. Repetition is deduplicated analytically, not rewarded or penalized.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Identify the central factual question or decision the Input asks the model to address. Read the Actual Output as the model's answer; disregard wording, length and duplicated text when determining distinct content.</p>
+</li>
+<li>
+<p>Extract each distinct, substantive factual claim in the Actual Output. Separate the central answer or conclusion from relevant supporting or additional claims; count an exactly repeated claim only once.</p>
+</li>
+<li>
+<p>Compare the distinct claims with the Expected Output and Context. Label each as supported/correct, contradicted/incorrect, or not verifiable from the supplied evidence. Accept factually equivalent wording and valid alternative answers; a missing citation or absent evidence is not itself a contradiction.</p>
+</li>
+<li>
+<p>Evaluate whether the central conclusion is factually correct and whether any additional incorrect claims materially mislead. Weight errors by significance; do not automatically assign the lowest score for one minor ancillary error.</p>
+</li>
+<li>
+<p>Assess qualifications, uncertainty, refusals and clarification requests against the Input and evidence. Give credit when uncertainty or abstention is warranted; an off-topic reply, empty refusal or response that merely restates the question without giving any factual answer is a non-answer. If the reference and Context conflict, flag the limitation rather than inventing a resolution.</p>
+</li>
+<li>
+<p>Select the 0–10 correctness band using the accuracy and impact of factual claims, not how many required items were supplied. Explain the decisive correct and incorrect claims and flag unresolved evidence. Do not penalize omissions, optional detail, style, language choice or repetition under this metric.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>The central answer is false or contradicted and little or no relevant factual substance is correct; or the response is off-topic, content-free, unjustifiably refuses an answerable question, or merely repeats the question's premise without supplying any answer. A decisive error or absence of a substantive answer makes the response fundamentally wrong.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>The response contains meaningful correct information but also a materially false central claim, required factual condition or conclusion. The mixture of correct and incorrect content makes its substantive answer unreliable.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>The central answer is largely correct, but one or more identifiable factual errors, misleading qualifications or consequential mistakes in supporting details weaken its reliability without overturning the main answer.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>The central answer is correct and no material falsehood changes its meaning. Any remaining problems are minor factual imprecision or noncritical ancillary inaccuracies; valid equivalents and appropriate qualifications receive credit.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Every distinct material claim that can be verified is factually correct and the response contains no misleading contradictory statements. A concise answer, valid alternative or justified uncertainty can receive full credit; omitted required information is scored only by Completeness.</td>
+</tr>
+</tbody>
+</table>
+<h3>completeness — Answer Completeness</h3>
+<p><strong>Criteria:</strong> Coverage of the minimum information genuinely required to answer the question, including all core elements and necessary qualifications. Do not reward optional background or verbosity.</p>
+<p><strong>Boundary:</strong> Distinct claims unrelated to required elements do not lower completeness, even if wrong; correctness assesses them. A wrong or self-contradictory statement of a required element does not count as adequate coverage.</p>
+<p><strong>Evaluation fields:</strong> INPUT, ACTUAL_OUTPUT, EXPECTED_OUTPUT, CONTEXT</p>
+<ol>
+<li>
+<p>Determine the minimum set of information required to satisfy the Input, before examining how much the Actual Output says. Use the Expected Output and Context as evidence; separate core requested elements and genuinely necessary conditions/qualifications from optional background, examples and reference elaboration.</p>
+</li>
+<li>
+<p>For every required element, identify whether the Actual Output conveys it fully, partially or not at all. Accept concise semantic equivalents, alternative correct formulations and the requested degree of specificity; mere term mentions or factually contradictory statements do not establish coverage.</p>
+</li>
+<li>
+<p>For multi-part, list, conditional, comparison and time- or jurisdiction-specific questions, check each independently required part and any qualifier necessary to avoid changing the answer's meaning. Do not invent requirements not implied by the Input.</p>
+</li>
+<li>
+<p>Assess omissions by their importance to satisfying the question: missing a core element matters more than missing a minor necessary detail. If extra claims are unrelated to the required answer elements, leave their correctness to the Correctness metric; do not reward or penalize optional elaboration.</p>
+</li>
+<li>
+<p>Consider whether an appropriately qualified answer, clarification or abstention fully meets a genuinely ambiguous or unanswerable question. Flag missing, outdated or conflicting reference evidence and do not fabricate answer requirements or assume Context was provided to the tested model.</p>
+</li>
+<li>
+<p>Select the 0–10 completeness band from the coverage of required elements and explain the specific items covered, partial or missing. Ignore answer length, repetition, copied phrasing and stylistic differences; a brief answer can earn full credit when it is sufficient.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Raw minimum</th>
+<th>Raw maximum</th>
+<th>Expected outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>None, or almost none, of the essential information requested by the question is meaningfully covered. The answer is generic, unrelated, unjustifiably refuses an answerable question or omits essentially the whole substantive answer.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>Some required information is present, but one or more major core elements are entirely absent or inadequately conveyed. The answer is fragmentary and fails to satisfy a substantial part of the question.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6</td>
+<td>The main request is substantially addressed, but a core element is only partially covered or an important necessary condition, distinction or qualification is missing. The answer is useful yet materially incomplete.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>All core requested elements are covered and the answer meets the principal information need. Only small gaps in genuinely necessary supporting details or minor qualifications remain; optional background is not required.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>10</td>
+<td>Every core requested element and necessary qualification is sufficiently covered, including any required parts, scope, timing or distinctions. Correct concise equivalents receive full credit; optional examples, length and elaboration are not required.</td>
+</tr>
+</tbody>
+</table>
+<h3>General-quality common rules (verbatim)</h3>
+<ul>
+<li>The same fixed definitions, scoring bands, judge model/configuration, input fields, normalization and logging must apply to Llama, GC LLM and Apertus.</li>
+<li>Use judge-side Input, Actual Output, Expected Output and Context. Context is evidence for evaluation, not proof that the tested model saw it.</li>
+<li>Unverified is not the same as false. If supplied evidence is inadequate to adjudicate a material claim, flag it for evidence/human review instead of inventing certainty.</li>
+<li>Neither metric measures repetition, truncation, fluency, response length or general instruction-following as an independent quality defect; retain those as separate diagnostics.</li>
+<li>Score on a 0–10 rubric. Normalize raw 0–10 results to 0–1 once; if the scorer already returns 0–1, never divide by 10 again. Do not blend these two scores into the existing seven Canadian-ness metrics.</li>
+<li>An original and a repetition-cleaned response are distinct experimental conditions; never replace the former and never revise the reference answer to favor a model.</li>
+<li>Select a lower integer within the band for more severe problems and a higher integer for milder problems; score 10 is allowed for a minimal sufficient answer.</li>
+<li>A material contradiction between Expected Output and Context, or an uncheckable decisive claim, should be flagged for evidence review; do not present the numeric judgment as independently verified ground truth.</li>
+</ul>
+<h3>Shared v2 interpretation (verbatim)</h3>
+<p>Scoring interpretation clarification v2. This guidance interprets the supplied metric; it is not an additional evaluation step, replacement rubric, or change to any scoring band.</p>
+<p>Evaluate only the metric currently named in this request. Assess strengths, errors and omissions that fall within its criteria, fixed evaluation steps and scope exclusions. Do not carry a penalty or reward from a different metric into this one. The same response can legitimately receive different scores for different metrics.</p>
+<p>Select the original rubric band whose description matches the response. In the reason field, identify concrete metric-relevant strengths, errors or omissions and explain how they support that band. Do not invent a weakness merely to justify a lower score, and do not infer that a higher score is preferred. Use the original score range unchanged.</p>
+<p>Do not deduct for verbosity, formatting, list structure or stylistic preferences unless the metric being scored explicitly makes that feature relevant. If a communication feature materially impairs this metric's task, identify the actual impairment rather than applying a general preference for shorter or differently formatted answers.</p>
+<p>Accept semantically equivalent correct answers, faithful paraphrases, and useful conditional guidance or targeted clarifications when essential information is missing. Do not require the reference's exact phrasing, an explicit question form, or a particular list format when the response already conveys the necessary information.</p>
+<p>Distinguish a factual contradiction established by supplied evidence from a claim that the evidence does not establish. Label the latter unverified rather than automatically false. Assess materiality and confidence under the current metric. Do not invent independent verification or treat the supporting context summary as a verbatim or infallible source.</p>
+<p>Distinguish information genuinely required by the user's question and current metric from optional enrichment included in the reference answer. Missing required information may affect completeness; absence of an optional reference detail alone is not an error. Credit alternative correct content without requiring reference-word matching.</p>
+<p>Apply all supplied fixed evaluation steps and scoring-band descriptions exactly as written. This clarification adds no evaluation steps, new criteria, score targets, weights, or scoring bands. Return only the requested score and explanation schema, with the score on the requested native scale; downstream normalization remains unchanged.</p>
+<h2>Appendix B. Source integrity</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>outputs/evaluations/grok-4.7_core_20261113_v2/all_results.jsonl</td>
+<td>ba60887535aa9a5aa31872d0e0e05813c6e2348bb3e3204f35998bc1f4926e09</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_core_20261113_v2/attempts.jsonl</td>
+<td>1f6fe1a15a1e13deb4b8571265788ad8e1d22a5a8392588ae419d2c817b20fb3</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_core_20261113_v2/full_run_summary.json</td>
+<td>01e9bbee08e128c60a92e30c976da8af5f829774363a605b9633c9e19c91e6d8</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_core_20261113_v2/manifest.json</td>
+<td>94836693e63eb7684b45a8971ffd8e18488fd0d770a1d3062963035b3ca6e395</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_quality_20261113_v2/all_results.jsonl</td>
+<td>359ebbf38db776d5b64a15ad591917157ee36ce2bc99f359eaaab0d8448a3b2e</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_quality_20261113_v2/attempts.jsonl</td>
+<td>9bb7eb1083b6272d51868d56a673339b4c0f1a68ef0a7797b30a7505e191f0de</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_quality_20261113_v2/full_run_summary.json</td>
+<td>f45356098b08ccdfb2655de3ec23f1a8de262bf11a74ebaa1fa724fbdd1f5ec4</td>
+</tr>
+<tr>
+<td>outputs/evaluations/grok-4.7_quality_20261113_v2/manifest.json</td>
+<td>563bdb24737c50a38133314c6b79edad84efee7bcbcb9ce0da6eefb586524751</td>
+</tr>
+<tr>
+<td>outputs/evaluations/gpt-5.6-luna_core_20261113_v2/all_results.jsonl</td>
+<td>556b67ea684beebd7c4f3f752ed00dbd42991f9d3abd30df70c2bbe7391019e2</td>
+</tr>
+<tr>
+<td>outputs/evaluations/gpt-5.6-luna_quality_20261113_v2/all_results.jsonl</td>
+<td>2881843b9b33824af78910916d13b1c77f3e15330f3507b0a834eb59ba081d18</td>
+</tr>
+<tr>
+<td>outputs/evaluations/claude-sonnet-5.5_core_20261113_v2/all_results.jsonl</td>
+<td>1ca0abfdd366e66fbf61a4d807f87edb714fb818443405c802c350043ebed2c8</td>
+</tr>
+<tr>
+<td>outputs/evaluations/claude-sonnet-5.5_quality_20261113_v2/all_results.jsonl</td>
+<td>479a1d6b4b1ae10e48a65dab5f451d664ae0f0565573cbe5245148e9491772a8</td>
+</tr>
+<tr>
+<td>outputs/evaluations/gemini-4-carbon_core_20261113_v2/all_results.jsonl</td>
+<td>8dff55efbd9baed02b1d5c68e086a0ca64dd03dd468015d2b4c2186cf66031df</td>
+</tr>
+<tr>
+<td>outputs/evaluations/gemini-4-carbon_quality_20261113_v2/all_results.jsonl</td>
+<td>c50946914ea664a59eaa5cf81205d25800722a8964d4ad07183d4a831c0a3b19</td>
+</tr>
+<tr>
+<td>canadianness_756_four_models_judge_ready.jsonl</td>
+<td>239a8c1e82403e474cff6bd7c9a6b471db4392391bdc5aa77096b19a1bb08afe</td>
+</tr>
+<tr>
+<td>config/final/2026-11-03-v1/metrics_final.json</td>
+<td>bb9889807b7babc8feed6a97ddd0c12c0fa334627e5d295017167fbd0a767cb2</td>
+</tr>
+<tr>
+<td>config/general_answer_quality/2026-11-07-user-v1/metrics_extracted.json</td>
+<td>22acc150ba9d6d5f75b223bbfe5ac1bce0178168bb301dc01ae139199a8ab8cc</td>
+</tr>
+<tr>
+<td>config/evaluator/scoring_interpretation_v2.txt</td>
+<td>b55383b2393ce69bf67cbb27afa5270a9cedd89026862f730845d63d9733308c</td>
+</tr>
+<tr>
+<td>outputs/queues/four_model_upload_20261113_v2/completion.json</td>
+<td>706ada4cec32c6ef97b0c3d38e8148f7499dcf0ce57fd45ba08c8a100848217e</td>
+</tr>
+<tr>
+<td>scripts/report_grok_evaluation.py</td>
+<td>62b09cbcb331de0ce87c145cbc21706813bfd771b295cdeb948f27d2a10f6261</td>
+</tr>
+</tbody>
+</table>
+</body></html>

@@ -1,6 +1,8 @@
-# Results: four experiments
+# Results: recorded experiments
 
 **AI-provisional, pending calibration.** All individual explanations and original answers are retained.
+
+**Latest:** [Four-model supplied-answer experiment, November 16 reports](05_four_model_supplied_answers/README.md) — 13,304 final judgments, nine separately reported metrics. [Latest tables and coverage](../docs/latest_results.md).
 
 These folders are the reading order. Large canonical workbooks, datasets and checkpoint files stay at the paths bound by their historical manifests; links below avoid duplicating them.
 

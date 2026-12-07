@@ -16,3 +16,9 @@ Run scripts from the repository root with `.\.venv\Scripts\python.exe scripts\<n
 | Development and historical diagnostics | Remaining calibration, isolation, concurrency, review and verification helpers |
 
 Prefer the documented module commands in [the run guide](../docs/run_answered_benchmark.md) for evaluation. Historical helpers remain for provenance; they are not all required in a new study. Do not rerun candidate-generation or concurrency scripts just to inspect saved results: they can make live requests.
+## Final handover tools
+
+`audit_handover.py` checks latest saved scoring records and report hashes; optional `--history` scans reachable Git blobs for common secrets without printing values. `verify_handover.py` checks published navigation, Python syntax/imports and optionally all protected local runtime hashes. Neither contacts the judge. The existing `verify_three_model_report.py` audits the saved three-model report.
+
+`report_three_new_models.py` and `report_grok_evaluation.py` are offline reporting generators, but write into historical report directories: use a disposable full-runtime copy. `run_four_model_experiment.py` is an execution supervisor and can launch judge requests; do not run it for handover verification. See [latest results](../docs/latest_results.md).
+

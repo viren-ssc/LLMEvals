@@ -1,0 +1,1 @@
+{"question_id":"SYNTH-001","question":"Say hello.","model_answer":"Hello.","reference_answer":null,"reference_context":[],"source_urls":[],"reference_ids":[],"applicable_metrics":["M1"],"model_variant":"synthetic_demo","provenance":"Synthetic schema example only; not a meaningful metric test","illustrative":true}

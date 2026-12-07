@@ -1,0 +1,9 @@
+{"metric": "M1", "name": "Canadian Context Recognition", "grok-4.7": 0.9565789473684213, "gpt-5.6-luna": 0.9710526315789473, "claude-sonnet-5.5": 0.9473684210526315, "gemini-4-carbon": 0.9578947368421052}
+{"metric": "M2", "name": "Canadian Institutional & Regional Understanding", "grok-4.7": 0.7816239316239317, "gpt-5.6-luna": 0.7786324786324785, "claude-sonnet-5.5": 0.8794871794871796, "gemini-4-carbon": 0.8807692307692309}
+{"metric": "M3", "name": "Canadian Knowledge Application", "grok-4.7": 0.8107033639143731, "gpt-5.6-luna": 0.803669724770642, "claude-sonnet-5.5": 0.8452599388379204, "gemini-4-carbon": 0.8938837920489296}
+{"metric": "M4", "name": "Canadian Language & Terminology", "grok-4.7": 0.9285714285714287, "gpt-5.6-luna": 0.930357142857143, "claude-sonnet-5.5": 0.9142857142857144, "gemini-4-carbon": 0.924107142857143}
+{"metric": "M5", "name": "Canadian Cultural & Societal Understanding", "grok-4.7": 0.7758620689655172, "gpt-5.6-luna": 0.753448275862069, "claude-sonnet-5.5": 0.8304597701149425, "gemini-4-carbon": 0.8287356321839081}
+{"metric": "M6", "name": "Canadian Factual Reliability & Uncertainty", "grok-4.7": 0.7731225296442689, "gpt-5.6-luna": 0.7628458498023716, "claude-sonnet-5.5": 0.7252964426877471, "gemini-4-carbon": 0.6948616600790515}
+{"metric": "M7", "name": "Canadian Factual Knowledge", "grok-4.7": 0.8409090909090909, "gpt-5.6-luna": 0.8366771159874608, "claude-sonnet-5.5": 0.8565830721003135, "gemini-4-carbon": 0.8766457680250783}
+{"metric": "correctness", "name": "Answer Correctness", "grok-4.7": 0.9166666666666666, "gpt-5.6-luna": 0.9043650793650794, "claude-sonnet-5.5": 0.8791005291005292, "gemini-4-carbon": 0.8875661375661376}
+{"metric": "completeness", "name": "Answer Completeness", "grok-4.7": 0.8567460317460318, "gpt-5.6-luna": 0.8527777777777779, "claude-sonnet-5.5": 0.8961640211640213, "gemini-4-carbon": 0.9275132275132276}

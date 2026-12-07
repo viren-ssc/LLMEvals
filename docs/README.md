@@ -1,5 +1,7 @@
 # Documentation
 
+For the final handover, start with [recorded methodology](evaluation_methodology.md), [exact metrics and rubrics](metric_definitions.md), [benchmark evidence](benchmark_methodology.md), [latest results](latest_results.md), [input/output](input_output.md), [cross-repository interface](cross_repository_workflow.md), [troubleshooting](troubleshooting.md) and [handover](handover/README.md). Earlier documents below preserve development provenance; pilot counts and pending states are not the final status.
+
 Read in this order:
 
 1. [Repository overview](../README.md).

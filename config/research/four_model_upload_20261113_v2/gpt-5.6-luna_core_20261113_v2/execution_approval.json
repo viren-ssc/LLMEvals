@@ -1,0 +1,14 @@
+{
+  "status": "EXECUTION_AUTHORIZED",
+  "execution_authorized": true,
+  "authorized_by": "User instruction in this conversation; see authorization_source.json",
+  "authorized_at": "2026-11-14T01:16:26.475363+00:00",
+  "authorization_statement": "I authorize run gpt-5.6-luna_core_20261113_v2: 1,814 gpt-5.6-luna metric evaluations using the locked v2 configuration, labelled AI-provisional, pending calibration. This is execution permission only, not scientific or team approval.",
+  "experiment_sha256": "488caa6c0de3a48adb680da6164478be740dd9b56da4df98045c11ad9972b3bf",
+  "run_id": "gpt-5.6-luna_core_20261113_v2",
+  "scope": "One complete provisional experiment plus identical-configuration missing/failed-task resumption",
+  "scientific_validity_approved": false,
+  "team_approval": false,
+  "rubric_empirically_calibrated": false,
+  "result_label": "AI-provisional, pending calibration"
+}

@@ -1,0 +1,20 @@
+{
+  "successful": 1512,
+  "failed": 0,
+  "pending": 0,
+  "planned": 1512,
+  "scoring_http_attempts": 1549,
+  "http_status_counts": {
+    "200": 1512,
+    "network_or_timeout": 37
+  },
+  "api_reported_tokens": {
+    "completion_tokens": 916962,
+    "prompt_tokens": 3143824,
+    "total_tokens": 4060786
+  },
+  "raw_files_without_metric_checkpoint": [],
+  "usage_missing_events": 37,
+  "no_overall_combined_score": true,
+  "result_label": "AI-provisional, pending calibration"
+}

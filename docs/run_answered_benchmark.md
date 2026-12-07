@@ -1,6 +1,6 @@
 # Run an answered benchmark: desktop to icelab
 
-Run commands in PowerShell from the repository root after [desktop setup](../README.md#desktop-setup--powershell). No tested-model answer generation occurs here.
+Run commands in PowerShell from the repository root after [desktop setup](../README.md#quick-start--powershell). No tested-model answer generation occurs here.
 
 | Need | Existing execution path |
 |---|---|
