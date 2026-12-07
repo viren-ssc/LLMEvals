@@ -51,6 +51,13 @@ def main():
     for name in ['api_client', 'dataset', 'calibration.factory', 'research_run',
                  'research_exports', 'general_quality_run', 'results_export']:
         importlib.import_module('canadianness_eval.'+name)
+    missing_dependencies = []
+    for manifest_path in (ROOT/'outputs/reports').glob('*/report_manifest.json'):
+        manifest = json.loads(manifest_path.read_text(encoding='utf8'))
+        dependencies = [r['path'] for r in manifest['source_artifacts']]
+        dependencies += [(manifest_path.parent / name).relative_to(ROOT).as_posix()
+                         for name in manifest.get('output_sha256', manifest.get('outputs'))]
+        missing_dependencies += [name for name in dependencies if name not in files]
     changed, protected = [], 0
     if args.protected:
         manifest = json.loads((ROOT/'docs/repository_organization/protected_files_sha256.json').read_text())
@@ -61,10 +68,11 @@ def main():
                 changed.append(name)
     result = dict(checked_links=checked, broken_or_unpublished_links=broken, missing_fragments=fragments,
                   python_files_parsed=parsed, core_modules_imported=7,
-                  protected_files_checked=protected, changed_protected_files=changed, judge_calls=0)
+                  protected_files_checked=protected, changed_protected_files=changed,
+                  unpublished_report_dependencies=sorted(set(missing_dependencies)), judge_calls=0)
     Path(args.output).write_text(json.dumps(result, indent=2)+'\n', encoding='utf8')
     print(json.dumps(result))
-    if broken or changed or fragments:
+    if broken or changed or fragments or missing_dependencies:
         raise SystemExit(1)
 
 

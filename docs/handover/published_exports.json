@@ -59,6 +59,7 @@
   "outputs/evaluations/grok-4.7_quality_20261113_v2/full_run_summary.json",
   "outputs/evaluations/grok-4.7_quality_20261113_v2/manifest.json",
   "outputs/evaluations/grok-4.7_quality_20261113_v2/metric_summaries.csv",
+  "outputs/queues/four_model_upload_20261113_v2/completion.json",
   "outputs/reports/grok_nine_metrics_20261116/all_attempts.csv",
   "outputs/reports/grok_nine_metrics_20261116/all_attempts.jsonl",
   "outputs/reports/grok_nine_metrics_20261116/all_results.csv",
