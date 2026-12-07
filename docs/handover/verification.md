@@ -12,6 +12,6 @@ The immutable-byte `.gitattributes` setting is retained. Git's default whitespac
 
 The export allowlist contains 127 files (240.8 MiB before Git compression). Canonical per-run scores and original report/workbook representations overlap intentionally: the reports' original manifests bind those files by hash. Retaining those dependencies permits independent verification without modifying published report manifests. Raw runtime requests and extra per-role/format copies are not newly included beyond those dependencies.
 
-Remote verification and independent-clone outcomes are recorded after publication. See [handover](README.md) for limits. No inference, HPC job or paid API request was made.
+Remote verification and independent-clone outcomes are in the [published delivery record](delivery.md). See [handover](README.md) for limits. No inference, HPC job or paid API request was made.
 
 The independent clean clone exposed one historical-workload test that relied on a local credential and protected pilot bundle. That test now uses a synthetic credential locally and explicitly skips when the undistributed runtime bundle is absent. Its approval-gate assertions are unchanged; synthetic approval/retry tests still execute. Full-runtime and clean-clone test counts are reported separately in the delivery record.

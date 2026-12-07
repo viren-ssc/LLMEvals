@@ -1,5 +1,7 @@
 # Final handover — 2026-12-07
 
+See the [published delivery and independent-clone record](delivery.md) for commit references, exact checks and remaining limitations.
+
 ## Starting state and distribution
 
 Local repository: `C:\Users\BhanderV\Desktop\LLMEvals`. Branch `main`; HEAD and fetched `origin/main` both `6543db02616467101fbcb534fcaf4f6497ac13b1`; no unpublished local commits and no tracked working-tree/index modifications at the start. New four-model code/data and unrelated loose CAN-Bench imports were untracked. Starting refs/status and working/index patches were retained in ignored `.tmp/handover/`; all original untracked files were preserved. Source files were inspected before changes; no repository AGENTS.md was found.
