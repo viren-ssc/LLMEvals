@@ -14,6 +14,14 @@ from canadianness_eval.storage import write_json
 
 
 def test_real_workload_locks_without_authorizing(tmp_path, monkeypatch):
+    # This one test exercises the historical runtime bundle, not synthetic fixtures.
+    # A clean Git checkout deliberately contains reporting exports only.
+    if not (research_run.ROOT / 'outputs/evaluations/llama_pilot_20261106_v2/manifest.json').is_file():
+        pytest.skip('Requires the original protected-pilot runtime bundle, not included in Git')
+    monkeypatch.setattr(
+        Settings, 'load',
+        lambda: Settings(key='synthetic-offline-placeholder', model='gpt-oss-120b'),
+    )
     plan_path = tmp_path / "experiment.json"
     plan = research_run.prepare(plan_path, run_id="test_only_not_authorized")
     assert (
